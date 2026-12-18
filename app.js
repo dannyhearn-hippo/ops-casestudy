@@ -1170,7 +1170,6 @@ function renderCaseStudies() {
           <div class="voc-pano-zone zone-themes">
             <div class="voc-themes-prelabel" aria-hidden="true">
               <span>October 2026 · Monthly Themes</span>
-              <small>Grouped from 32 signals across 5 sources</small>
             </div>
             <div class="faux-browser voc-live-mock voc-themes-shell" style="opacity:1;transform:none;">
               <div class="faux-browser-bar voc-ui-chrome">
