@@ -662,7 +662,7 @@ function renderCaseStudies() {
       ],
       stat: '400+',
       statLabel: 'panel members managed with automated GDPR consent',
-      kind: 'voc-panorama',
+      kind: 'product-reel',
       frames: [
         {
           stepLabel: '1. Active studies',
@@ -710,7 +710,7 @@ function renderCaseStudies() {
       ],
       stat: '83%',
       statLabel: 'faster sizing workshops, down from 3 hours to 30 minutes',
-      kind: 'voc-panorama',
+      kind: 'product-reel',
       frames: [
         {
           stepLabel: '1. Structured intake',
@@ -748,7 +748,7 @@ function renderCaseStudies() {
       ],
       stat: '80%',
       statLabel: 'of monthly PMO reporting automated across 30+ staff',
-      kind: 'voc-panorama',
+      kind: 'product-reel',
       frames: [
         {
           stepLabel: '1. Multi-team Gantt',
@@ -1506,8 +1506,687 @@ function renderCaseStudies() {
     `;
   }
 
+  const PRODUCT_REELS = {
+    'app-reops': {
+      srText: 'Product demo of the Research Operations Power App: Recruit from the 400+ participant panel by role and GDPR consent, let participants pick a self-service time slot that syncs straight to Outlook and Microsoft Teams diaries, and track consent and booked sessions in one live study view.',
+      beats: [
+        {
+          duration: 2100,
+          html: `
+            <div class="pd-title-card">
+              <span class="pd-title-kicker">Research Operations App</span>
+              <h4>Recruit from <strong>400+ participants.</strong><br/>Zero spreadsheets.</h4>
+              <p>Filter by role, check GDPR consent, and send invites in seconds.</p>
+            </div>
+          `
+        },
+        {
+          duration: 4400,
+          html: `
+            <div class="pd-ui-stage">
+              <span class="pd-scene-pill"><i></i> 01 · Recruit from participant panel</span>
+              <div class="pd-window zoom-top-left">
+                <div class="pd-win-bar">
+                  <span class="pd-win-dots"><i></i><i></i><i></i></span>
+                  <span>apps.powerapps.com / research-operations / panel</span>
+                </div>
+                <div class="pd-pa-header">
+                  <strong>UK Gov Dept</strong>
+                  <span>Research Operations · Participant Panel</span>
+                </div>
+                <div class="pd-pa-body">
+                  <div class="pd-pa-toprow">
+                    <div>
+                      <h5>Participant Panel</h5>
+                      <small>412 active panel members · Filtered to eligible contacts</small>
+                    </div>
+                    <span class="pd-gds-btn is-pulse">Send booking invites (3)</span>
+                  </div>
+                  <div class="pd-filter-bar">
+                    <span class="pd-filter-chip chip-a">Role: Service Lead</span>
+                    <span class="pd-filter-chip chip-b">GDPR Consent: Signed</span>
+                    <span class="pd-filter-chip">Not contacted recently</span>
+                  </div>
+                  <div class="pd-panel-table">
+                    <div class="pd-panel-row pick-1">
+                      <span class="pd-check">✓</span>
+                      <strong>Sarah Jenkins</strong>
+                      <span>Regional Service Lead</span>
+                      <span class="pd-badge pd-badge-green">GDPR Signed</span>
+                    </div>
+                    <div class="pd-panel-row pick-2">
+                      <span class="pd-check">✓</span>
+                      <strong>David Patel</strong>
+                      <span>Local Data Manager</span>
+                      <span class="pd-badge pd-badge-green">GDPR Signed</span>
+                    </div>
+                    <div class="pd-panel-row pick-3">
+                      <span class="pd-check">✓</span>
+                      <strong>Priya Nair</strong>
+                      <span>Operations Lead</span>
+                      <span class="pd-badge pd-badge-green">GDPR Signed</span>
+                    </div>
+                  </div>
+                  <div class="pd-toast">${MS_ICONS.powerAutomate} 3 self-service booking invites sent via Power Automate</div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          duration: 1900,
+          html: `
+            <div class="pd-title-card">
+              <span class="pd-title-kicker">Self-Service Scheduling</span>
+              <h4>Participants pick a slot.<br/><strong>Diaries sync automatically.</strong></h4>
+              <p>No more back-and-forth email chains to find a time.</p>
+            </div>
+          `
+        },
+        {
+          duration: 4500,
+          html: `
+            <div class="pd-ui-stage">
+              <span class="pd-scene-pill"><i></i> 02 · Self-service booking &amp; diary sync</span>
+              <div class="pd-window zoom-right">
+                <div class="pd-win-bar">
+                  <span class="pd-win-dots"><i></i><i></i><i></i></span>
+                  <span>apps.powerapps.com / research-operations / book-session</span>
+                </div>
+                <div class="pd-pa-header">
+                  <strong>UK Gov Dept</strong>
+                  <span>Self-Service Booking · Outlook &amp; Teams Sync</span>
+                </div>
+                <div class="pd-pa-body">
+                  <div class="pd-diary-split">
+                    <div class="pd-diary-box">
+                      <h6>Participant chooses slot <span>Sarah J.</span></h6>
+                      <div class="pd-slot-list">
+                        <div class="pd-slot"><span>Mon 13 Oct</span><strong>14:00 – 14:30</strong></div>
+                        <div class="pd-slot is-pick"><span>Tue 14 Oct</span><strong>10:00 – 10:30 ✓</strong></div>
+                        <div class="pd-slot"><span>Wed 15 Oct</span><strong>11:30 – 12:00</strong></div>
+                      </div>
+                    </div>
+                    <div class="pd-diary-box">
+                      <h6>Facilitator Outlook Diary <span>Tue 14 Oct</span></h6>
+                      <div class="pd-cal-grid">
+                        <div class="pd-cal-row">
+                          <span>09:00</span>
+                          <div class="pd-cal-cell"><span class="pd-cal-existing">Team stand-up</span></div>
+                        </div>
+                        <div class="pd-cal-row">
+                          <span>10:00</span>
+                          <div class="pd-cal-cell">
+                            <span class="pd-cal-event"><span>Usability · Sarah J.</span><span>Teams</span></span>
+                          </div>
+                        </div>
+                        <div class="pd-cal-row">
+                          <span>11:00</span>
+                          <div class="pd-cal-cell"><span class="pd-cal-existing">Synthesis prep</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pd-toast">${MS_ICONS.powerAutomate} Synced to Outlook diary, MS Teams link &amp; consent log</div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          duration: 1800,
+          html: `
+            <div class="pd-title-card">
+              <span class="pd-title-kicker">Live Study View</span>
+              <h4>Consent and bookings.<br/><strong>Always up to date.</strong></h4>
+            </div>
+          `
+        },
+        {
+          duration: 3800,
+          html: `
+            <div class="pd-ui-stage">
+              <span class="pd-scene-pill"><i></i> 03 · Live study status tracker</span>
+              <div class="pd-window zoom-center">
+                <div class="pd-win-bar">
+                  <span class="pd-win-dots"><i></i><i></i><i></i></span>
+                  <span>apps.powerapps.com / research-operations / studies</span>
+                </div>
+                <div class="pd-pa-header">
+                  <strong>UK Gov Dept</strong>
+                  <span>Research Operations · Active Study</span>
+                </div>
+                <div class="pd-pa-body">
+                  <div class="pd-pa-toprow">
+                    <div>
+                      <h5>Daily dashboard usability round 4</h5>
+                      <small>8 of 8 sessions confirmed · All GDPR forms signed</small>
+                    </div>
+                    <span class="pd-badge pd-badge-green">Ready to run</span>
+                  </div>
+                  <div class="pd-panel-table">
+                    <div class="pd-panel-row" style="grid-template-columns:1.2fr 1fr auto;">
+                      <strong>Sarah Jenkins</strong>
+                      <span>Tue 14 Oct · 10:00</span>
+                      <span class="pd-badge pd-badge-green">Booked &amp; Consented</span>
+                    </div>
+                    <div class="pd-panel-row" style="grid-template-columns:1.2fr 1fr auto;">
+                      <strong>David Patel</strong>
+                      <span>Wed 15 Oct · 14:30</span>
+                      <span class="pd-badge pd-badge-green">Booked &amp; Consented</span>
+                    </div>
+                    <div class="pd-panel-row" style="grid-template-columns:1.2fr 1fr auto;">
+                      <strong>Priya Nair</strong>
+                      <span>Thu 16 Oct · 11:00</span>
+                      <span class="pd-badge pd-badge-blue">Invite Accepted</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `
+        }
+      ]
+    },
+    'app-frontdoor': {
+      srText: 'Product demo of the Service Front Door Power App: Structured work requests move through a seven-stage workflow, teams complete T-shirt sizing 83 percent faster, requests land on a Now Next Later roadmap, and governance sign-off syncs directly to the delivery backlog.',
+      beats: [
+        {
+          duration: 2100,
+          html: `
+            <div class="pd-title-card">
+              <span class="pd-title-kicker">Service Front Door App</span>
+              <h4>Turn ad-hoc asks into a<br/><strong>7-stage roadmap.</strong></h4>
+              <p>Structured intake, faster sizing, and clear governance sign-off.</p>
+            </div>
+          `
+        },
+        {
+          duration: 4400,
+          html: `
+            <div class="pd-ui-stage">
+              <span class="pd-scene-pill"><i></i> 01 · Seven-stage triage &amp; sizing</span>
+              <div class="pd-window zoom-center">
+                <div class="pd-win-bar">
+                  <span class="pd-win-dots"><i></i><i></i><i></i></span>
+                  <span>apps.powerapps.com / service-front-door / sizing</span>
+                </div>
+                <div class="pd-pa-header">
+                  <strong>UK Gov Dept</strong>
+                  <span>Service Front Door · Stage 3 of 7</span>
+                </div>
+                <div class="pd-pa-body">
+                  <div class="pd-stepper-7">
+                    <span class="pd-st-pill is-done">1 Intake</span>
+                    <span class="pd-st-pill is-done">2 Triage</span>
+                    <span class="pd-st-pill is-now">3 Size</span>
+                    <span class="pd-st-pill">4 Roadmap</span>
+                    <span class="pd-st-pill">5 Sign-off</span>
+                    <span class="pd-st-pill">6 Deliver</span>
+                    <span class="pd-st-pill">7 Evaluate</span>
+                  </div>
+                  <div class="pd-pa-toprow">
+                    <div>
+                      <h5>Multi-period CSV export filters</h5>
+                      <small>Requested by Policy Lead · 13 linked Voice of the Customer signals</small>
+                    </div>
+                    <span class="pd-gds-btn is-pulse">Save sizing</span>
+                  </div>
+                  <div class="pd-sizing-grid">
+                    <div class="pd-size-box pop-1"><small>Effort Size</small><strong>Medium (M) ▾</strong></div>
+                    <div class="pd-size-box pop-2"><small>Strategic Value</small><strong>High Priority ▾</strong></div>
+                    <div class="pd-size-box pop-3"><small>Delivery Window</small><strong>2 Sprints ▾</strong></div>
+                  </div>
+                  <div class="pd-toast">✓ Sizing workshops cut by 83% (3 hours down to 30 mins)</div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          duration: 1900,
+          html: `
+            <div class="pd-title-card">
+              <span class="pd-title-kicker">Transparent Prioritisation</span>
+              <h4>Every request placed on a<br/><strong>live Now / Next / Later view.</strong></h4>
+            </div>
+          `
+        },
+        {
+          duration: 4400,
+          html: `
+            <div class="pd-ui-stage">
+              <span class="pd-scene-pill"><i></i> 02 · Prioritised roadmap</span>
+              <div class="pd-window zoom-top-left">
+                <div class="pd-win-bar">
+                  <span class="pd-win-dots"><i></i><i></i><i></i></span>
+                  <span>apps.powerapps.com / service-front-door / roadmap</span>
+                </div>
+                <div class="pd-pa-header">
+                  <strong>UK Gov Dept</strong>
+                  <span>Service Front Door · Stage 4 Roadmap</span>
+                </div>
+                <div class="pd-pa-body">
+                  <div class="pd-roadmap-cols">
+                    <div class="pd-rm-col">
+                      <h6>Now</h6>
+                      <div class="pd-rm-card is-hero">
+                        <strong>Multi-period CSV exports</strong>
+                        <small>Size M · 13 user signals</small>
+                      </div>
+                      <div class="pd-rm-card">
+                        <strong>Monthly sync reliability</strong>
+                        <small>Size S · Statutory priority</small>
+                      </div>
+                    </div>
+                    <div class="pd-rm-col">
+                      <h6>Next</h6>
+                      <div class="pd-rm-card">
+                        <strong>Local vs national variance alert</strong>
+                        <small>Size L · 9 user signals</small>
+                      </div>
+                    </div>
+                    <div class="pd-rm-col">
+                      <h6>Later</h6>
+                      <div class="pd-rm-card">
+                        <strong>Streamlined 2FA onboarding</strong>
+                        <small>Size S · Discovery</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          duration: 1800,
+          html: `
+            <div class="pd-title-card">
+              <span class="pd-title-kicker">Governance &amp; Outcomes</span>
+              <h4>Signed off with evidence.<br/><strong>Evaluated after release.</strong></h4>
+            </div>
+          `
+        },
+        {
+          duration: 3800,
+          html: `
+            <div class="pd-ui-stage">
+              <span class="pd-scene-pill"><i></i> 03 · Governance sign-off &amp; evaluation</span>
+              <div class="pd-window zoom-center">
+                <div class="pd-win-bar">
+                  <span class="pd-win-dots"><i></i><i></i><i></i></span>
+                  <span>apps.powerapps.com / service-front-door / sign-off</span>
+                </div>
+                <div class="pd-pa-header">
+                  <strong>UK Gov Dept</strong>
+                  <span>Service Front Door · Governance Decision</span>
+                </div>
+                <div class="pd-pa-body">
+                  <div class="pd-pa-toprow">
+                    <div>
+                      <h5>Multi-period CSV export filters</h5>
+                      <small>Success measure: Cut manual CSV prep time by 75%</small>
+                    </div>
+                    <span class="pd-gds-btn is-pulse">Approve for build</span>
+                  </div>
+                  <div class="pd-panel-table">
+                    <div class="pd-panel-row" style="grid-template-columns:1.2fr 1fr auto;">
+                      <strong>Strategic alignment</strong>
+                      <span>Statutory reporting priority</span>
+                      <span class="pd-badge pd-badge-green">Verified</span>
+                    </div>
+                    <div class="pd-panel-row" style="grid-template-columns:1.2fr 1fr auto;">
+                      <strong>Approver</strong>
+                      <span>Service Owner</span>
+                      <span class="pd-badge pd-badge-green">Approved</span>
+                    </div>
+                  </div>
+                  <div class="pd-toast">${MS_ICONS.powerAutomate} Approved &amp; synced to delivery backlog and MS Teams</div>
+                </div>
+              </div>
+            </div>
+          `
+        }
+      ]
+    },
+    'app-pmo': {
+      srText: 'Product demo of the Project Planner Power App: Live multi-team Gantt delivery plan synced directly from Azure DevOps, automated portfolio data quality checks flagging missing dates before boards meet, and one-click monthly governance board pack exports.',
+      beats: [
+        {
+          duration: 2100,
+          html: `
+            <div class="pd-title-card">
+              <span class="pd-title-kicker">Project Planner App</span>
+              <h4><strong>80% of monthly PMO</strong><br/>reporting. Automated.</h4>
+              <p>Live delivery plans across 30+ staff, synced from Azure DevOps.</p>
+            </div>
+          `
+        },
+        {
+          duration: 4400,
+          html: `
+            <div class="pd-ui-stage">
+              <span class="pd-scene-pill"><i></i> 01 · Live multi-team Gantt synced from Azure DevOps</span>
+              <div class="pd-window zoom-top-left">
+                <div class="pd-win-bar">
+                  <span class="pd-win-dots"><i></i><i></i><i></i></span>
+                  <span>apps.powerapps.com / project-planner / delivery-plan</span>
+                </div>
+                <div class="pd-pa-header">
+                  <strong>UK Gov Dept</strong>
+                  <span>Project Planner · Live Delivery Plan</span>
+                </div>
+                <div class="pd-pa-body">
+                  <div class="pd-pa-toprow">
+                    <div>
+                      <h5>Portfolio Delivery Timeline</h5>
+                      <small>4 delivery squads · 24 epics synced live from Azure DevOps</small>
+                    </div>
+                    <span class="pd-badge pd-badge-blue">Azure DevOps Live</span>
+                  </div>
+                  <div class="pd-gantt">
+                    <div class="pd-gantt-head"><span>Squad</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+                    <div class="pd-gantt-row">
+                      <strong>Core Reporting</strong>
+                      <div class="pd-gantt-track"><span class="pd-gantt-bar b1" style="left:4%;width:54%;background:#00703c;">CSV Exports · 85%</span></div>
+                    </div>
+                    <div class="pd-gantt-row">
+                      <strong>Access Squad</strong>
+                      <div class="pd-gantt-track"><span class="pd-gantt-bar b2" style="left:18%;width:48%;background:#d97706;">2FA Refresh · At Risk</span></div>
+                    </div>
+                    <div class="pd-gantt-row">
+                      <strong>Platform Squad</strong>
+                      <div class="pd-gantt-track"><span class="pd-gantt-bar b3" style="left:28%;width:62%;background:#1d70b8;">Reconciliation API</span></div>
+                    </div>
+                    <div class="pd-gantt-row">
+                      <strong>Data Squad</strong>
+                      <div class="pd-gantt-track"><span class="pd-gantt-bar b4" style="left:8%;width:42%;background:#00703c;">Monthly Return Sync</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          duration: 1900,
+          html: `
+            <div class="pd-title-card">
+              <span class="pd-title-kicker">Built-in Guardrails</span>
+              <h4>Catch missing dates<br/><strong>before the board meets.</strong></h4>
+            </div>
+          `
+        },
+        {
+          duration: 4400,
+          html: `
+            <div class="pd-ui-stage">
+              <span class="pd-scene-pill"><i></i> 02 · Automated portfolio data quality checks</span>
+              <div class="pd-window zoom-right">
+                <div class="pd-win-bar">
+                  <span class="pd-win-dots"><i></i><i></i><i></i></span>
+                  <span>apps.powerapps.com / project-planner / data-quality</span>
+                </div>
+                <div class="pd-pa-header">
+                  <strong>UK Gov Dept</strong>
+                  <span>Project Planner · Data Quality Review</span>
+                </div>
+                <div class="pd-pa-body">
+                  <div class="pd-pa-toprow">
+                    <div>
+                      <h5>Pre-Board Data Checks</h5>
+                      <small>Scans milestone dates, RAG updates, and owners automatically</small>
+                    </div>
+                    <span class="pd-gds-btn is-pulse">Notify squad owner</span>
+                  </div>
+                  <div class="pd-panel-table">
+                    <div class="pd-panel-row" style="grid-template-columns:1.25fr 1fr auto;">
+                      <strong>Multi-period CSV export</strong>
+                      <span>Dates &amp; RAG verified</span>
+                      <span class="pd-badge pd-badge-green">Passed</span>
+                    </div>
+                    <div class="pd-panel-row pick-1" style="grid-template-columns:1.25fr 1fr auto;">
+                      <strong>Partner 2FA refresh</strong>
+                      <span>Target date updated</span>
+                      <span class="pd-badge pd-badge-amber">Flagged</span>
+                    </div>
+                    <div class="pd-panel-row" style="grid-template-columns:1.25fr 1fr auto;">
+                      <strong>Reconciliation API</strong>
+                      <span>Dependencies linked</span>
+                      <span class="pd-badge pd-badge-green">Passed</span>
+                    </div>
+                  </div>
+                  <div class="pd-toast">${MS_ICONS.powerAutomate} Owner nudged in Teams · Portfolio 100% board-ready</div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          duration: 1800,
+          html: `
+            <div class="pd-title-card">
+              <span class="pd-title-kicker">One-Click Governance</span>
+              <h4>Monthly board pack ready.<br/><strong>No manual PowerPoint chasing.</strong></h4>
+            </div>
+          `
+        },
+        {
+          duration: 3800,
+          html: `
+            <div class="pd-ui-stage">
+              <span class="pd-scene-pill"><i></i> 03 · Senior leadership governance summary</span>
+              <div class="pd-window zoom-center">
+                <div class="pd-win-bar">
+                  <span class="pd-win-dots"><i></i><i></i><i></i></span>
+                  <span>apps.powerapps.com / project-planner / board-pack</span>
+                </div>
+                <div class="pd-pa-header">
+                  <strong>UK Gov Dept</strong>
+                  <span>Project Planner · October 2026 Board Pack</span>
+                </div>
+                <div class="pd-pa-body">
+                  <div class="pd-pa-toprow">
+                    <div>
+                      <h5>Monthly Portfolio Summary</h5>
+                      <small>Ready for senior leadership governance review</small>
+                    </div>
+                    <span class="pd-gds-btn is-pulse">Export board pack</span>
+                  </div>
+                  <div class="pd-rag-strip">
+                    <div class="pd-rag-kpi rag-g"><strong>11</strong><span>On Track</span></div>
+                    <div class="pd-rag-kpi rag-a"><strong>1</strong><span>At Risk</span></div>
+                    <div class="pd-rag-kpi rag-b"><strong>0</strong><span>Blocked</span></div>
+                  </div>
+                  <div class="pd-toast">${MS_ICONS.powerAutomate} Standardised governance pack published to PMO &amp; Teams</div>
+                </div>
+              </div>
+            </div>
+          `
+        }
+      ]
+    }
+  };
+
   function renderMsReel(app) {
     clearMsJourneyTimers();
+
+    if (app.kind === 'product-reel' && PRODUCT_REELS[app.id]) {
+      const reel = PRODUCT_REELS[app.id];
+      const totalMs = reel.beats.reduce((sum, b) => sum + b.duration, 0);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const startBeatIdx = reducedMotion ? reel.beats.length - 1 : 0;
+
+      msStage.innerHTML = `
+        <div class="ms-visual-card ms-video-card">
+          <div class="ms-visual-viewport">
+            <div class="ms-journey-viewport" id="msJourneyViewport">
+              <div class="pd-reel-viewport" id="pdReelViewport">
+                <p class="sr-only">${reel.srText}</p>
+                ${reel.beats.map((b, i) => `<div class="pd-beat ${i === startBeatIdx ? 'is-active' : ''}" data-pd-beat="${i}" aria-hidden="true">${b.html}</div>`).join('')}
+                <div class="voc-pano-replay-wrap" id="pdReelReplayWrap" hidden>
+                  <button type="button" class="voc-replay-btn" id="pdReelReplayBtn">
+                    <span aria-hidden="true">↻</span> Replay demo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ms-video-bar">
+            <div class="ms-video-progress" aria-label="Scrub product demo timeline">
+              <div class="ms-video-continuous-bar" id="pdReelScrubber" role="slider" aria-label="Product demo timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                <span class="ms-video-continuous-fill" id="pdReelBarFill" style="animation:none;transform-origin:left center;transform:scaleX(0);"></span>
+              </div>
+            </div>
+            <div class="stage-quiet-actions">
+              <button class="ms-video-scrub-btn" id="pdReelBackBtn" type="button" aria-label="Previous scene">‹</button>
+              <button class="ms-video-scrub-btn" id="pdReelFwdBtn" type="button" aria-label="Next scene">›</button>
+              <button class="stage-quiet-link" id="msJourneyPauseBtn" type="button">${reducedMotion ? 'Play' : 'Pause'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const viewport = document.getElementById('pdReelViewport');
+      const beatEls = Array.from(viewport.querySelectorAll('.pd-beat'));
+      const replayWrap = document.getElementById('pdReelReplayWrap');
+      const replayBtn = document.getElementById('pdReelReplayBtn');
+      const scrubber = document.getElementById('pdReelScrubber');
+      const barFill = document.getElementById('pdReelBarFill');
+      const backBtn = document.getElementById('pdReelBackBtn');
+      const fwdBtn = document.getElementById('pdReelFwdBtn');
+      const pauseBtn = document.getElementById('msJourneyPauseBtn');
+
+      const beatStarts = [];
+      let acc = 0;
+      reel.beats.forEach((b) => {
+        beatStarts.push(acc);
+        acc += b.duration;
+      });
+
+      let currentBeat = startBeatIdx;
+      let elapsedMs = reducedMotion ? totalMs : 0;
+      let paused = reducedMotion;
+      let finished = reducedMotion;
+      let lastTs = 0;
+
+      function activateBeat(idx, forceRestart) {
+        if (idx === currentBeat && !forceRestart) return;
+        currentBeat = idx;
+        beatEls.forEach((el, i) => {
+          if (i === idx) {
+            el.classList.remove('is-active');
+            void el.offsetWidth;
+            el.classList.add('is-active');
+          } else {
+            el.classList.remove('is-active');
+          }
+        });
+      }
+
+      function syncBar() {
+        const ratio = Math.max(0, Math.min(1, elapsedMs / totalMs));
+        if (barFill) barFill.style.transform = `scaleX(${ratio})`;
+        if (scrubber) scrubber.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+      }
+
+      function seekToMs(ms) {
+        elapsedMs = Math.max(0, Math.min(totalMs, ms));
+        finished = elapsedMs >= totalMs;
+        if (replayWrap) replayWrap.hidden = !finished;
+        if (pauseBtn) pauseBtn.textContent = finished ? 'Replay' : (paused ? 'Play' : 'Pause');
+        let idx = 0;
+        for (let i = 0; i < beatStarts.length; i++) {
+          if (elapsedMs >= beatStarts[i]) idx = i;
+        }
+        activateBeat(idx, true);
+        syncBar();
+      }
+
+      function tick() {
+        if (paused || !msInView || finished) return;
+        const now = performance.now();
+        if (lastTs) elapsedMs = Math.min(totalMs, elapsedMs + (now - lastTs));
+        lastTs = now;
+
+        let idx = 0;
+        for (let i = 0; i < beatStarts.length; i++) {
+          if (elapsedMs >= beatStarts[i]) idx = i;
+        }
+        activateBeat(idx, false);
+        syncBar();
+
+        if (elapsedMs >= totalMs) {
+          finished = true;
+          clearMsJourneyTimers();
+          if (replayWrap) replayWrap.hidden = false;
+          if (pauseBtn) pauseBtn.textContent = 'Replay';
+          return;
+        }
+        msJourneyTimers.push(setTimeout(tick, 60));
+      }
+
+      function setRunning(run) {
+        if (run && !finished) {
+          viewport.classList.remove('is-paused');
+          lastTs = performance.now();
+          clearMsJourneyTimers();
+          tick();
+        } else {
+          viewport.classList.add('is-paused');
+          lastTs = 0;
+          clearMsJourneyTimers();
+        }
+      }
+
+      function restartReel() {
+        finished = false;
+        paused = false;
+        elapsedMs = 0;
+        if (replayWrap) replayWrap.hidden = true;
+        if (pauseBtn) pauseBtn.textContent = 'Pause';
+        activateBeat(0, true);
+        syncBar();
+        setRunning(true);
+      }
+
+      if (replayBtn) replayBtn.addEventListener('click', restartReel);
+      if (pauseBtn) {
+        pauseBtn.addEventListener('click', () => {
+          if (finished) { restartReel(); return; }
+          paused = !paused;
+          pauseBtn.textContent = paused ? 'Play' : 'Pause';
+          setRunning(!paused && msInView);
+        });
+      }
+      if (backBtn) backBtn.addEventListener('click', () => seekToMs(beatStarts[Math.max(0, currentBeat - 1)]));
+      if (fwdBtn) fwdBtn.addEventListener('click', () => seekToMs(beatStarts[Math.min(beatStarts.length - 1, currentBeat + 1)]));
+
+      let dragging = false;
+      function scrubFromPointer(e) {
+        const rect = scrubber.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        seekToMs(ratio * totalMs);
+      }
+      if (scrubber) {
+        scrubber.addEventListener('pointerdown', (e) => { dragging = true; scrubber.setPointerCapture(e.pointerId); scrubFromPointer(e); });
+        scrubber.addEventListener('pointermove', (e) => { if (dragging) scrubFromPointer(e); });
+        scrubber.addEventListener('pointerup', () => { dragging = false; });
+        scrubber.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); seekToMs(elapsedMs + totalMs * 0.08); }
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); seekToMs(elapsedMs - totalMs * 0.08); }
+          else if (e.key === 'Home') { e.preventDefault(); seekToMs(0); }
+          else if (e.key === 'End') { e.preventDefault(); seekToMs(totalMs); }
+        });
+      }
+
+      msStartPlayback = () => setRunning(!paused && !finished && msInView);
+      msPausePlayback = () => setRunning(false);
+      syncBar();
+      if (!paused && msInView) setRunning(true);
+      return;
+    }
 
     const isPanorama = app.kind === 'voc-panorama';
 
