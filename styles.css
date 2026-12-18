@@ -651,9 +651,47 @@ button, a {
 .constraint-card {
   background: var(--white);
   border-radius: var(--radius-md);
-  padding: 32px;
+  padding: 28px 30px 30px;
   border: 1px solid var(--grey);
   box-shadow: var(--shadow-soft);
+}
+
+.constraint-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--navy);
+  margin-bottom: 18px;
+  border: 1px solid rgba(12, 35, 64, 0.08);
+}
+
+.constraint-icon svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.constraint-icon.icon-mint {
+  background: #eafaf5;
+  border-color: rgba(50, 197, 160, 0.28);
+}
+
+.constraint-icon.icon-pink {
+  background: #fdf0f5;
+  border-color: rgba(230, 153, 182, 0.35);
+}
+
+.constraint-icon.icon-blue {
+  background: #eef5ff;
+  border-color: rgba(100, 149, 237, 0.28);
+}
+
+.constraint-icon.icon-navy {
+  background: #f2f5f8;
+  border-color: rgba(12, 35, 64, 0.14);
 }
 
 .card-index {
