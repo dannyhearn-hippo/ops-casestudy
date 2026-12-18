@@ -662,6 +662,7 @@ function renderCaseStudies() {
       ],
       stat: '400+',
       statLabel: 'panel members managed with automated GDPR consent',
+      kind: 'voc-panorama',
       frames: [
         {
           stepLabel: '1. Active studies',
@@ -709,6 +710,7 @@ function renderCaseStudies() {
       ],
       stat: '83%',
       statLabel: 'faster sizing workshops, down from 3 hours to 30 minutes',
+      kind: 'voc-panorama',
       frames: [
         {
           stepLabel: '1. Structured intake',
@@ -746,6 +748,7 @@ function renderCaseStudies() {
       ],
       stat: '80%',
       statLabel: 'of monthly PMO reporting automated across 30+ staff',
+      kind: 'voc-panorama',
       frames: [
         {
           stepLabel: '1. Multi-team Gantt',
@@ -1068,26 +1071,296 @@ function renderCaseStudies() {
     msLists: `<svg class="ms-brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4.5" rx="1.5" fill="#c239b3"/><rect x="3" y="9.8" width="18" height="4.5" rx="1.5" fill="#e3008c"/><rect x="3" y="15.6" width="18" height="4.5" rx="1.5" fill="#ff8c00"/></svg>`
   };
 
-  function buildVocPanoramaHtml() {
+  const PANORAMA_CONFIGS = {
+    'app-voc': {
+      srText: 'Animated end-to-end feedback loop for the Voice of the Customer Power Platform app in four stages: Stage 1 Capture User Feedback: A service user reports that published figures do not match local records, multi-period CSV exports are missing, and manual row cross-checking takes hours. Stage 2 Process Signals: The Voice of the Customer Power Platform app splits feedback into tagged atomic signals across Data accuracy, Reporting, and Efficiency, logging 32 signals from 5 sources over the month. Stage 3 Monthly Thematic Report: Signals roll up into the monthly Themes to review Power App filtered by month, ranked by signal volume and source. Stage 4 Owned Decisions: Product teams open a theme, review underlying signals, type an agreed action, select Product Lead as owner, and save the decision to sync via Power Automate to the PMO tracker and Microsoft Teams.',
+      ariaLabel: 'Voice of the Customer stages',
+      mainTitle: 'Voice of the Customer: End-to-End Feedback Loop',
+      steps: ['Capture User Feedback', 'Process Signals', 'Monthly Thematic Report', 'Owned Decisions'],
+      userRole: 'Service User',
+      userQuote: '"Published figures don\'t match local records, multi-period CSV exports are missing, and manual row cross-checking takes hours."',
+      hubTitle: 'Voice of the<br/>Customer',
+      signalKicker: 'Fractured into atomic signals',
+      extraTop: [
+        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Data accuracy', text: 'Totals differ from local export · Webinar' },
+        { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'Reporting', text: 'CSV filter missing multi-period · Ticket #4812' },
+        { wb: 'wb-pink', tagClass: 'tag-pink', tag: 'Access', text: '2FA friction for new starters · Support' },
+        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Completeness', text: 'Local rows missing in national report · Return' }
+      ],
+      coreSignals: [
+        { tagClass: 'tag-blue', tag: 'Data accuracy', text: 'Published figures differ from local records' },
+        { tagClass: 'tag-mint', tag: 'Reporting', text: 'Need multi-period CSV export filters' },
+        { tagClass: 'tag-pink', tag: 'Efficiency', text: 'Manual row cross-checking taking hours' }
+      ],
+      extraBottom: [
+        { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'Definitions', text: 'Measure wording unclear · Webinar Q&amp;A' },
+        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Data accuracy', text: 'Weekly sync lag across regions · Service desk' },
+        { wb: 'wb-pink', tagClass: 'tag-pink', tag: 'Reporting', text: 'One-page summary requested for leaders · Email' },
+        { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'Completeness', text: 'Late partner feed not flagged · Local log' }
+      ],
+      crowdCount: '32 signals logged from 5 sources this month',
+      prelabel: 'October 2026 · Monthly Thematic Report',
+      stage3: {
+        url: 'apps.powerapps.com / voice-of-the-customer / themes',
+        appBar: 'Product Team - Voice of the Customer',
+        topBtns: ['Ask AI', 'Admin'],
+        heading: 'Themes to review',
+        subheading: '0 of 6 themes have a decision',
+        filter: 'October 2026',
+        rows: [
+          { title: 'Published figures do not match local records', sub: 'Monthly totals differ from local partner systems.', meta: '13 signals · 5 sources', badge: 'NOT REVIEWED' },
+          { title: 'Questions about data definitions and quality', sub: 'Recurring measure questions across webinars.', meta: '9 signals · 5 sources', badge: 'NOT REVIEWED' },
+          { title: 'Records missing compared with local systems', sub: 'Local submissions absent from national report.', meta: '8 signals · 5 sources', badge: 'NOT REVIEWED' }
+        ]
+      },
+      stage4: {
+        url: 'apps.powerapps.com / voice-of-the-customer / review-theme',
+        appBar: 'Product Team - Voice of the Customer',
+        topBtns: ['Ask AI', 'Admin'],
+        backLink: '&lt; Back to themes · October 2026',
+        title: 'Published figures do not match local records',
+        leftKicker: 'Underlying signals (13)',
+        leftCards: [
+          { head: 'Webinar · Oct 14', body: '"Published totals differ from local export."' },
+          { head: 'Service desk · #4821', body: '"Discrepancy between national and local counts."' }
+        ],
+        rightKicker: 'Record decision &amp; action',
+        field1Label: 'Decision',
+        field1Val: 'Action required',
+        field2Label: 'Agreed action',
+        field2Val: 'Standardise cross-reference guidance',
+        field3Label: 'Owner',
+        field3Val: 'Product Lead',
+        dropdownOpts: ['Service Manager', 'Product Lead', 'Delivery Lead'],
+        saveBtn: 'Save decision',
+        syncText: 'Synced via Power Automate to PMO &amp; Teams'
+      }
+    },
+    'app-reops': {
+      srText: 'Animated end-to-end recruitment loop for the Research Operations Power Platform app in four stages: Stage 1 Request Research: A user researcher requests 8 service leads for next week\'s usability study with GDPR consent confirmed and outside the 45-day cooldown. Stage 2 Match Eligible Panel: The Research Operations Power Platform app filters 400+ panel members by eligibility, GDPR consent, and 45-day cooling-off rules. Stage 3 Active Studies: Studies appear in the Research Operations Power App showing booked and invited participant counts. Stage 4 Book & Sync Consent: Facilitators confirm a booked slot, record session notes, assign User Researcher as facilitator, and sync Outlook, Teams, and cooldown dates via Power Automate.',
+      ariaLabel: 'Research Operations stages',
+      mainTitle: 'Research Operations: End-to-End Recruitment Loop',
+      steps: ['Request Research', 'Match Eligible Panel', 'Active Studies', 'Book &amp; Sync Consent'],
+      userRole: 'User Researcher',
+      userQuote: '"We need 8 service leads for next week\'s usability study, with GDPR consent confirmed and no one inside their 45-day cooldown."',
+      hubTitle: 'Research<br/>Operations',
+      signalKicker: 'Matched eligible panel',
+      extraTop: [
+        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Eligible', text: 'Claire Evans · Regional Lead · 78d since last' },
+        { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'Consented', text: 'Tom Hughes · Policy Advisor · GDPR signed' },
+        { wb: 'wb-pink', tagClass: 'tag-pink', tag: 'Available', text: 'Amira Khan · Service Admin · Outside 45d' },
+        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Eligible', text: 'Ben Morris · Reporting Lead · 91d since last' }
+      ],
+      coreSignals: [
+        { tagClass: 'tag-blue', tag: 'Eligible', text: 'Sarah Jenkins · Service Lead · Last session 62d ago' },
+        { tagClass: 'tag-mint', tag: 'Consented', text: 'David Patel · Data Manager · GDPR signed' },
+        { tagClass: 'tag-pink', tag: 'Available', text: 'Priya Nair · Ops Lead · Outside 45d cooldown' }
+      ],
+      extraBottom: [
+        { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'Consented', text: 'Rachel Green · Local Lead · GDPR signed' },
+        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Eligible', text: 'James Wright · Data Officer · 54d since last' },
+        { wb: 'wb-pink', tagClass: 'tag-pink', tag: 'Available', text: 'Hannah Lee · Delivery Support · Outside 45d' },
+        { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'Consented', text: 'Owen Brooks · Ops Manager · GDPR signed' }
+      ],
+      crowdCount: '400+ panel members filtered with 45-day cooldown rules',
+      prelabel: 'October 2026 · Active Studies',
+      stage3: {
+        url: 'apps.powerapps.com / research-operations / studies',
+        appBar: 'User Research - Research Operations',
+        topBtns: ['Panel', 'Admin'],
+        heading: 'Active studies',
+        subheading: '3 studies recruiting this month',
+        filter: 'October 2026',
+        rows: [
+          { title: 'Daily dashboard usability round 4', sub: 'Testing new CSV export filters with regional leads.', meta: '8 booked · 12 invited', badge: 'RECRUITING' },
+          { title: 'Onboarding &amp; 2FA discovery interviews', sub: 'Exploring sign-in friction for new partner starters.', meta: '6 booked · 9 invited', badge: 'IN PROGRESS' },
+          { title: 'Quarterly reporting terminology check', sub: 'Validating plain-English labels across monthly views.', meta: '5 booked · 8 invited', badge: 'SCHEDULED' }
+        ]
+      },
+      stage4: {
+        url: 'apps.powerapps.com / research-operations / participants',
+        appBar: 'User Research - Research Operations',
+        topBtns: ['Panel', 'Admin'],
+        backLink: '&lt; Back to studies · October 2026',
+        title: 'Daily dashboard usability round 4',
+        leftKicker: 'Booked participants (8)',
+        leftCards: [
+          { head: 'Sarah Jenkins · Tue 10:00', body: '"GDPR consent signed · Teams link sent."' },
+          { head: 'David Patel · Wed 14:30', body: '"Self-service slot confirmed · Cooldown set."' }
+        ],
+        rightKicker: 'Confirm session &amp; cooldown',
+        field1Label: 'Consent status',
+        field1Val: 'GDPR signed',
+        field2Label: 'Session note',
+        field2Val: 'Confirm 30-min Teams usability slot',
+        field3Label: 'Facilitator',
+        field3Val: 'User Researcher',
+        dropdownOpts: ['Lead Researcher', 'User Researcher', 'Service Designer'],
+        saveBtn: 'Confirm booking',
+        syncText: 'Synced via Power Automate to Outlook &amp; Teams'
+      }
+    },
+    'app-frontdoor': {
+      srText: 'Animated end-to-end demand intake loop for the Service Front Door Power Platform app in four stages: Stage 1 Submit Work Request: A policy lead requests multi-period CSV exports before autumn returns so staff stop manually combining monthly spreadsheets. Stage 2 Triage & Size: The Service Front Door Power Platform app scores strategic fit, effort size, and linked user evidence across 24 active requests. Stage 3 Prioritised Roadmap: Requests appear in the Service Front Door Power App with sizing and Now, Next, Later status. Stage 4 Governance Sign-Off: Governance leads review evidence and sizing, enter a success measure, select Service Owner as approver, and approve the request to sync to the backlog and Teams via Power Automate.',
+      ariaLabel: 'Service Front Door stages',
+      mainTitle: 'Service Front Door: End-to-End Intake to Sign-Off',
+      steps: ['Submit Work Request', 'Triage &amp; Size', 'Prioritised Roadmap', 'Governance Sign-Off'],
+      userRole: 'Policy Lead',
+      userQuote: '"Regional teams need multi-period CSV exports before autumn returns so staff stop manually combining monthly spreadsheets."',
+      hubTitle: 'Service<br/>Front Door',
+      signalKicker: 'Triaged &amp; sized requests',
+      extraTop: [
+        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Strategic fit', text: 'Statutory data quality check · High priority' },
+        { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'Effort size', text: 'Partner API refresh · Size L · 4 sprints' },
+        { wb: 'wb-pink', tagClass: 'tag-pink', tag: 'Evidence', text: '9 Voice of the Customer signals linked' },
+        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Strategic fit', text: 'Automated return reminder · Medium fit' }
+      ],
+      coreSignals: [
+        { tagClass: 'tag-blue', tag: 'Strategic fit', text: 'High alignment · Statutory reporting priority' },
+        { tagClass: 'tag-mint', tag: 'Effort size', text: 'Medium (M) · 2 sprints · No external spend' },
+        { tagClass: 'tag-pink', tag: 'Evidence', text: '13 linked Voice of the Customer signals' }
+      ],
+      extraBottom: [
+        { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'Effort size', text: '2FA guidance update · Size S · 1 sprint' },
+        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Strategic fit', text: 'Regional variance alert · High priority' },
+        { wb: 'wb-pink', tagClass: 'tag-pink', tag: 'Evidence', text: 'Usability round 4 findings attached' },
+        { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'Effort size', text: 'Admin role audit trail · Size S · 1 sprint' }
+      ],
+      crowdCount: '83% faster sizing workshops across 24 active requests',
+      prelabel: 'Q3 2026 · Prioritised Roadmap',
+      stage3: {
+        url: 'apps.powerapps.com / service-front-door / roadmap',
+        appBar: 'Product Team - Service Front Door',
+        topBtns: ['Intake', 'Admin'],
+        heading: 'Requests to review',
+        subheading: '1 of 6 requests awaiting sign-off',
+        filter: 'Q3 2026',
+        rows: [
+          { title: 'Multi-period CSV export filters', sub: 'Allow users to export full term ranges in one click.', meta: 'Size M · Now', badge: 'SIGN-OFF' },
+          { title: 'Automated local vs national variance alert', sub: 'Flag mismatched totals before monthly publication.', meta: 'Size L · Next', badge: 'SIZING' },
+          { title: 'Streamlined partner onboarding flow', sub: 'Reduce 2FA setup steps for new regional staff.', meta: 'Size S · Later', badge: 'TRIAGED' }
+        ]
+      },
+      stage4: {
+        url: 'apps.powerapps.com / service-front-door / sign-off',
+        appBar: 'Product Team - Service Front Door',
+        topBtns: ['Intake', 'Admin'],
+        backLink: '&lt; Back to roadmap · Stage 5 of 7',
+        title: 'Multi-period CSV export filters',
+        leftKicker: 'Evidence &amp; sizing summary',
+        leftCards: [
+          { head: 'Effort &amp; value · Size M', body: '"Saves 6 hrs/month per regional team."' },
+          { head: 'Linked research · 13 signals', body: '"Validated across 5 feedback channels."' }
+        ],
+        rightKicker: 'Record governance sign-off',
+        field1Label: 'Decision',
+        field1Val: 'Approved for build',
+        field2Label: 'Success measure',
+        field2Val: 'Cut manual CSV prep time by 75%',
+        field3Label: 'Approver',
+        field3Val: 'Service Owner',
+        dropdownOpts: ['Delivery Manager', 'Service Owner', 'Product Lead'],
+        saveBtn: 'Approve request',
+        syncText: 'Synced via Power Automate to Backlog &amp; Teams'
+      }
+    },
+    'app-pmo': {
+      srText: 'Animated end-to-end monthly delivery reporting loop for the Project Planner Power Platform app in four stages: Stage 1 Sync Azure DevOps: A delivery manager notes that four delivery squads have updated their Azure DevOps epics and milestones ahead of Thursday\'s senior governance board. Stage 2 Check Data Quality: The Project Planner Power Platform app pulls milestone dates, dependencies, and RAG statuses while flagging missing dates before boards meet. Stage 3 Live Delivery Plan: Milestones appear in the Project Planner Power App with completion and RAG status across squads. Stage 4 Publish Governance: PMO leads verify data quality, type an executive summary, select PMO Lead as reviewer, and publish the monthly board pack via Power Automate.',
+      ariaLabel: 'Project Planner stages',
+      mainTitle: 'Project Planner: End-to-End Monthly Delivery Loop',
+      steps: ['Sync Azure DevOps', 'Check Data Quality', 'Live Delivery Plan', 'Publish Governance'],
+      userRole: 'Delivery Manager',
+      userQuote: '"Four delivery squads have updated their Azure DevOps epics and milestones ahead of Thursday\'s senior governance board."',
+      hubTitle: 'Project<br/>Planner',
+      signalKicker: 'Synced milestones &amp; checks',
+      extraTop: [
+        { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'On track', text: 'Partner API v2 · Platform Squad · 70% done' },
+        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Dependency', text: 'Security sign-off linked to Access Squad' },
+        { wb: 'wb-pink', tagClass: 'tag-pink', tag: 'Data check', text: 'Stale RAG status flagged on 1 epic' },
+        { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'On track', text: 'Autumn guidance deck · Policy Squad · 90%' }
+      ],
+      coreSignals: [
+        { tagClass: 'tag-mint', tag: 'On track', text: 'CSV export epic · Target 28 Oct · 85% complete' },
+        { tagClass: 'tag-blue', tag: 'Dependency', text: 'API schema sign-off · Linked to Data Squad' },
+        { tagClass: 'tag-pink', tag: 'Data check', text: '1 missing milestone date flagged before board' }
+      ],
+      extraBottom: [
+        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Dependency', text: 'Accessibility audit booked · Core Squad' },
+        { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'On track', text: 'Monthly return pipeline · Data Squad · 95%' },
+        { wb: 'wb-pink', tagClass: 'tag-pink', tag: 'Data check', text: 'All 4 squad owners verified for Oct board' },
+        { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'On track', text: 'Service desk triage sync · Ops Squad · 80%' }
+      ],
+      crowdCount: '80% of monthly PMO reporting automated across 30+ staff',
+      prelabel: 'October 2026 · Live Delivery Plan',
+      stage3: {
+        url: 'apps.powerapps.com / project-planner / delivery-plan',
+        appBar: 'PMO - Project Planner',
+        topBtns: ['Quality', 'Export'],
+        heading: 'Delivery milestones',
+        subheading: '4 squads synced from Azure DevOps',
+        filter: 'October 2026',
+        rows: [
+          { title: 'Multi-period CSV export release', sub: 'Core Reporting Squad · 12 work items synced.', meta: 'Oct 28 · 85%', badge: 'ON TRACK' },
+          { title: 'Partner 2FA onboarding refresh', sub: 'Access Squad · Security review scheduled.', meta: 'Nov 12 · 60%', badge: 'AT RISK' },
+          { title: 'National data reconciliation API', sub: 'Platform Squad · Schema locked with partners.', meta: 'Nov 30 · 40%', badge: 'ON TRACK' }
+        ]
+      },
+      stage4: {
+        url: 'apps.powerapps.com / project-planner / governance',
+        appBar: 'PMO - Project Planner',
+        topBtns: ['Quality', 'Export'],
+        backLink: '&lt; Back to delivery plan · October 2026',
+        title: 'Multi-period CSV export release',
+        leftKicker: 'Azure DevOps sync &amp; checks',
+        leftCards: [
+          { head: 'RAG status · Green', body: '"10 of 12 stories complete · No blockers."' },
+          { head: 'Data quality · Passed', body: '"Dates, owner, and dependencies verified."' }
+        ],
+        rightKicker: 'Confirm monthly board pack',
+        field1Label: 'Board status',
+        field1Val: 'Ready for board',
+        field2Label: 'Executive summary',
+        field2Val: 'On track for 28 Oct production release',
+        field3Label: 'Reviewer',
+        field3Val: 'PMO Lead',
+        dropdownOpts: ['Portfolio Lead', 'PMO Lead', 'Service Owner'],
+        saveBtn: 'Publish report',
+        syncText: 'Synced via Power Automate to PMO &amp; Teams'
+      }
+    }
+  };
+
+  function buildVocPanoramaHtml(appId) {
+    const cfg = PANORAMA_CONFIGS[appId] || PANORAMA_CONFIGS['app-voc'];
+    const s3 = cfg.stage3;
+    const s4 = cfg.stage4;
+    const renderExtra = (items) => items.map((it) => `<div class="voc-sig-card voc-extra-sig ${it.wb}" aria-hidden="true"><span class="voc-sig-tag ${it.tagClass}">${it.tag}</span><strong>${it.text}</strong></div>`).join('');
+    const renderCore = (items) => items.map((it, i) => `<div class="voc-sig-card voc-fracture-card sig-${i + 1}"><span class="voc-sig-tag ${it.tagClass}">${it.tag}</span><strong>${it.text}</strong></div>`).join('');
+    const renderRows = (rows) => rows.map((r, i) => `
+                  <div class="voc-theme-row row-${i + 1} ${i === 0 ? 'is-target' : ''}">
+                    <div>
+                      <strong>${r.title}</strong>
+                      <small>${r.sub}</small>
+                    </div>
+                    <span>${r.meta}</span>
+                    <em>${r.badge}</em>
+                  </div>`).join('');
+    const renderLeftCards = (cards) => cards.map((c) => `<div class="voc-rev-sig"><strong>${c.head}</strong><span>${c.body}</span></div>`).join('');
+    const renderDropdown = (opts, picked) => opts.map((opt) => `<div${opt === picked ? ' class="is-pick"' : ''}>${opt}</div>`).join('');
+
     return `
       <div class="voc-pano-viewport" data-stop="0">
-        <p class="sr-only">
-          Animated end-to-end feedback loop for the Voice of the Customer Power Platform app in four stages:
-          Stage 1 Capture User Feedback: A service user reports that published figures do not match local records, multi-period CSV exports are missing, and manual row cross-checking takes hours.
-          Stage 2 Process Signals: The Voice of the Customer Power Platform app and Power Automate split feedback into tagged atomic signals across Data accuracy, Reporting, and Efficiency, logging 32 signals from 5 sources over the month.
-          Stage 3 Monthly Thematic Report: Signals roll up into the monthly Themes to review Power App filtered by month, ranked by signal volume and source.
-          Stage 4 Owned Decisions: Product teams open a theme, review underlying signals, type an agreed action, select Product Lead as owner, and save the decision to sync via Power Automate to the PMO tracker and Microsoft Teams.
-        </p>
-        <div class="voc-pano-stepper" id="vocPanoStepper" role="tablist" aria-label="Voice of the Customer stages">
-          <div class="voc-pano-main-title">Voice of the Customer: End-to-End Feedback Loop</div>
+        <p class="sr-only">${cfg.srText}</p>
+        <div class="voc-pano-stepper" id="vocPanoStepper" role="tablist" aria-label="${cfg.ariaLabel}">
+          <div class="voc-pano-main-title">${cfg.mainTitle}</div>
           <div class="voc-pano-step-row">
-            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.12"><span>01</span><strong>Capture User Feedback</strong></button>
+            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.12"><span>01</span><strong>${cfg.steps[0]}</strong></button>
             <svg class="voc-ov-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h23m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.29"><span>02</span><strong>Process Signals</strong></button>
+            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.29"><span>02</span><strong>${cfg.steps[1]}</strong></button>
             <svg class="voc-ov-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h23m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.54"><span>03</span><strong>Monthly Thematic Report</strong></button>
+            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.54"><span>03</span><strong>${cfg.steps[2]}</strong></button>
             <svg class="voc-ov-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h23m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.77"><span>04</span><strong>Owned Decisions</strong></button>
+            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.77"><span>04</span><strong>${cfg.steps[3]}</strong></button>
           </div>
         </div>
         <div class="voc-pano-track" id="vocPanoTrack" aria-hidden="true">
@@ -1104,18 +1377,18 @@ function renderCaseStudies() {
             <span class="voc-diode diode-action"></span>
           </div>
 
-          <!-- ZONE 0: Service User Icon + Speech Bubble -> Flows Straight Into Power Platform -->
+          <!-- ZONE 0: User Icon + Speech Bubble -> Flows Straight Into Power Platform -->
           <div class="voc-pano-zone zone-user">
             <div class="voc-user-quote">
-              <div class="voc-user-avatar" aria-label="Service user">
+              <div class="voc-user-avatar" aria-label="${cfg.userRole}">
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
                   <circle cx="12" cy="8" r="4" fill="currentColor" />
                   <path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5" fill="currentColor" />
                 </svg>
               </div>
               <div class="voc-user-bubble">
-                <span>Service User</span>
-                <strong>"Published figures don't match local records, multi-period CSV exports are missing, and manual row cross-checking takes hours."</strong>
+                <span>${cfg.userRole}</span>
+                <strong>${cfg.userQuote}</strong>
               </div>
             </div>
           </div>
@@ -1129,92 +1402,49 @@ function renderCaseStudies() {
               ${MS_ICONS.powerAutomate}
             </div>
             <small>POWER PLATFORM</small>
-            <strong>Voice of the<br/>Customer</strong>
+            <strong>${cfg.hubTitle}</strong>
           </div>
 
-          <!-- ZONE 2: Signals Appear Cleanly Out of the Power Platform Circle -->
+          <!-- ZONE 2: Processed Items Appear Cleanly Out of the Power Platform Circle -->
           <div class="voc-pano-zone zone-signals">
-              <span class="voc-zone-kicker">Fractured into atomic signals</span>
+              <span class="voc-zone-kicker">${cfg.signalKicker}</span>
               <div class="voc-signal-cluster">
-                <!-- Single vertical column that zooms out to reveal a long stack of monthly signals -->
                 <div class="voc-signal-column">
-                  <div class="voc-sig-card voc-extra-sig wb-blue" aria-hidden="true"><span class="voc-sig-tag tag-blue">Data accuracy</span><strong>Totals differ from local export · Webinar</strong></div>
-                  <div class="voc-sig-card voc-extra-sig wb-mint" aria-hidden="true"><span class="voc-sig-tag tag-mint">Reporting</span><strong>CSV filter missing multi-period · Ticket #4812</strong></div>
-                  <div class="voc-sig-card voc-extra-sig wb-pink" aria-hidden="true"><span class="voc-sig-tag tag-pink">Access</span><strong>2FA friction for new starters · Support</strong></div>
-                  <div class="voc-sig-card voc-extra-sig wb-blue" aria-hidden="true"><span class="voc-sig-tag tag-blue">Completeness</span><strong>Local rows missing in national report · Return</strong></div>
-
-                  <div class="voc-sig-card voc-fracture-card sig-1">
-                    <span class="voc-sig-tag tag-blue">Data accuracy</span>
-                    <strong>Published figures differ from local records</strong>
-                  </div>
-                  <div class="voc-sig-card voc-fracture-card sig-2">
-                    <span class="voc-sig-tag tag-mint">Reporting</span>
-                    <strong>Need multi-period CSV export filters</strong>
-                  </div>
-                  <div class="voc-sig-card voc-fracture-card sig-3">
-                    <span class="voc-sig-tag tag-pink">Efficiency</span>
-                    <strong>Manual row cross-checking taking hours</strong>
-                  </div>
-
-                  <div class="voc-sig-card voc-extra-sig wb-mint" aria-hidden="true"><span class="voc-sig-tag tag-mint">Definitions</span><strong>Measure wording unclear · Webinar Q&amp;A</strong></div>
-                  <div class="voc-sig-card voc-extra-sig wb-blue" aria-hidden="true"><span class="voc-sig-tag tag-blue">Data accuracy</span><strong>Weekly sync lag across regions · Service desk</strong></div>
-                  <div class="voc-sig-card voc-extra-sig wb-pink" aria-hidden="true"><span class="voc-sig-tag tag-pink">Reporting</span><strong>One-page summary requested for leaders · Email</strong></div>
-                  <div class="voc-sig-card voc-extra-sig wb-mint" aria-hidden="true"><span class="voc-sig-tag tag-mint">Completeness</span><strong>Late partner feed not flagged · Local log</strong></div>
+                  ${renderExtra(cfg.extraTop)}
+                  ${renderCore(cfg.coreSignals)}
+                  ${renderExtra(cfg.extraBottom)}
                 </div>
               </div>
-              <div class="voc-crowd-count" aria-hidden="true">32 signals logged from 5 sources this month</div>
+              <div class="voc-crowd-count" aria-hidden="true">${cfg.crowdCount}</div>
           </div>
 
-          <!-- ZONE 3: Theme Rectangles Materialise First -> Power App Interface Appears Around Them -->
+          <!-- ZONE 3: Summary Rectangles Materialise First -> Power App Interface Appears Around Them -->
           <div class="voc-pano-zone zone-themes">
             <div class="voc-themes-prelabel" aria-hidden="true">
-              <span>October 2026 · Monthly Thematic Report</span>
+              <span>${cfg.prelabel}</span>
             </div>
             <div class="faux-browser voc-live-mock voc-themes-shell" style="opacity:1;transform:none;">
               <div class="faux-browser-bar voc-ui-chrome">
                 <span class="faux-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="faux-browser-url">apps.powerapps.com / voice-of-the-customer / themes</span>
+                <span class="faux-browser-url">${s3.url}</span>
               </div>
               <div class="voc-pa-top voc-ui-chrome">
                 <strong>UK Gov Dept</strong>
-                <span>Product Team - Voice of the Customer</span>
-                <div class="voc-pa-top-btns"><i>Ask AI</i><i>Admin</i></div>
+                <span>${s3.appBar}</span>
+                <div class="voc-pa-top-btns"><i>${s3.topBtns[0]}</i><i>${s3.topBtns[1]}</i></div>
               </div>
               <div class="voc-pa-body voc-themes-body">
                 <div class="voc-pa-headrow voc-ui-chrome">
                   <div>
-                    <h5>Themes to review</h5>
-                    <small>0 of 6 themes have a decision</small>
+                    <h5>${s3.heading}</h5>
+                    <small>${s3.subheading}</small>
                   </div>
                   <div class="voc-month-wrap">
-                    <div class="voc-month-select">October 2026 <b>▾</b></div>
+                    <div class="voc-month-select">${s3.filter} <b>▾</b></div>
                   </div>
                 </div>
                 <div class="voc-theme-rows">
-                  <div class="voc-theme-row row-1 is-target">
-                    <div>
-                      <strong>Published figures do not match local records</strong>
-                      <small>Monthly totals differ from local partner systems.</small>
-                    </div>
-                    <span>13 signals · 5 sources</span>
-                    <em>NOT REVIEWED</em>
-                  </div>
-                  <div class="voc-theme-row row-2">
-                    <div>
-                      <strong>Questions about data definitions and quality</strong>
-                      <small>Recurring measure questions across webinars.</small>
-                    </div>
-                    <span>9 signals · 5 sources</span>
-                    <em>NOT REVIEWED</em>
-                  </div>
-                  <div class="voc-theme-row row-3">
-                    <div>
-                      <strong>Records missing compared with local systems</strong>
-                      <small>Local submissions absent from national report.</small>
-                    </div>
-                    <span>8 signals · 5 sources</span>
-                    <em>NOT REVIEWED</em>
-                  </div>
+                  ${renderRows(s3.rows)}
                 </div>
                 <svg class="voc-mock-cursor cursor-themes" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M4 2 L4 19 L9 14.5 L12.5 21 L15 19.7 L11.5 13 L18 13 Z" fill="#0c2340" stroke="#ffffff" stroke-width="1.6" />
@@ -1223,43 +1453,40 @@ function renderCaseStudies() {
             </div>
           </div>
 
-          <!-- ZONE 4: Review Theme & Capture Decision -->
+          <!-- ZONE 4: Detail Screen & Action Capture -->
           <div class="voc-pano-zone zone-decision">
             <div class="faux-browser voc-live-mock" style="opacity:1;transform:none;">
               <div class="faux-browser-bar">
                 <span class="faux-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="faux-browser-url">apps.powerapps.com / voice-of-the-customer / review-theme</span>
+                <span class="faux-browser-url">${s4.url}</span>
               </div>
               <div class="voc-pa-top">
                 <strong>UK Gov Dept</strong>
-                <span>Product Team - Voice of the Customer</span>
-                <div class="voc-pa-top-btns"><i>Ask AI</i><i>Admin</i></div>
+                <span>${s4.appBar}</span>
+                <div class="voc-pa-top-btns"><i>${s4.topBtns[0]}</i><i>${s4.topBtns[1]}</i></div>
               </div>
               <div class="voc-pa-body">
-                <span class="voc-pa-back">&lt; Back to themes · October 2026</span>
-                <h5 class="voc-rev-title">Published figures do not match local records</h5>
+                <span class="voc-pa-back">${s4.backLink}</span>
+                <h5 class="voc-rev-title">${s4.title}</h5>
                 <div class="voc-rev-grid">
                   <div class="voc-rev-col">
-                    <span class="voc-rev-kicker">Underlying signals (13)</span>
-                    <div class="voc-rev-sig"><strong>Webinar · Oct 14</strong><span>"Published totals differ from local export."</span></div>
-                    <div class="voc-rev-sig"><strong>Service desk · #4821</strong><span>"Discrepancy between national and local counts."</span></div>
+                    <span class="voc-rev-kicker">${s4.leftKicker}</span>
+                    ${renderLeftCards(s4.leftCards)}
                   </div>
                   <div class="voc-rev-col voc-rev-form">
-                    <span class="voc-rev-kicker">Record decision &amp; action</span>
-                    <div class="voc-rev-field"><label>Decision</label><div class="voc-pop-val val-dec"><span>Action required</span> <b>▾</b></div></div>
-                    <div class="voc-rev-field"><label>Agreed action</label><div class="voc-type-box"><span class="voc-type-text">Standardise cross-reference guidance</span></div></div>
+                    <span class="voc-rev-kicker">${s4.rightKicker}</span>
+                    <div class="voc-rev-field"><label>${s4.field1Label}</label><div class="voc-pop-val val-dec"><span>${s4.field1Val}</span> <b>▾</b></div></div>
+                    <div class="voc-rev-field"><label>${s4.field2Label}</label><div class="voc-type-box"><span class="voc-type-text">${s4.field2Val}</span></div></div>
                     <div class="voc-rev-field voc-owner-field">
-                      <label>Owner</label>
-                      <div class="voc-pop-val val-own"><span>Product Lead</span> <b>▾</b></div>
+                      <label>${s4.field3Label}</label>
+                      <div class="voc-pop-val val-own"><span>${s4.field3Val}</span> <b>▾</b></div>
                       <div class="voc-owner-menu" aria-hidden="true">
-                        <div>Service Manager</div>
-                        <div class="is-pick">Product Lead</div>
-                        <div>Delivery Lead</div>
+                        ${renderDropdown(s4.dropdownOpts, s4.field3Val)}
                       </div>
                     </div>
                     <div class="voc-rev-save-row">
-                      <span class="voc-rev-btn">Save decision</span>
-                      <span class="voc-rev-synced">${MS_ICONS.powerAutomate} Synced via Power Automate to PMO &amp; Teams</span>
+                      <span class="voc-rev-btn">${s4.saveBtn}</span>
+                      <span class="voc-rev-synced">${MS_ICONS.powerAutomate} ${s4.syncText}</span>
                     </div>
                   </div>
                 </div>
@@ -1289,7 +1516,7 @@ function renderCaseStudies() {
         <div class="ms-visual-card ms-video-card">
           <div class="ms-visual-viewport">
             <div class="ms-journey-viewport" id="msJourneyViewport">
-              ${buildVocPanoramaHtml()}
+              ${buildVocPanoramaHtml(app.id)}
             </div>
           </div>
           <div class="ms-video-bar">
@@ -1437,18 +1664,6 @@ function renderCaseStudies() {
 
       if (replayBtn) {
         replayBtn.addEventListener('click', () => restartFromStart());
-      }
-
-      // Pause while hovering over the animation; resume when pointer leaves
-      if (panoViewport) {
-        panoViewport.addEventListener('mouseenter', () => {
-          hoverPaused = true;
-          updatePlayState();
-        });
-        panoViewport.addEventListener('mouseleave', () => {
-          hoverPaused = false;
-          updatePlayState();
-        });
       }
 
       // Click or drag the progress bar to scrub back and forward
