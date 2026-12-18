@@ -812,9 +812,9 @@ button, a {
 }
 
 .svg-edge-label {
-  font-size: 11.5px;
-  font-weight: 500;
-  fill: #4c627a;
+  font-size: 13.5px;
+  font-weight: 600;
+  fill: var(--navy);
 }
 
 .loop-node {
@@ -3602,7 +3602,7 @@ button, a {
   74%      { opacity: 1; transform: translate3d(-1040px, 0px, 0) scale(1); }
   78%      { opacity: 1; transform: translate3d(-1664px, 0px, 0) scale(1); }
   89%      { opacity: 1; transform: translate3d(-1680px, 0px, 0) scale(1); }
-  93%, 100% { opacity: 1; transform: translate3d(14px, -14px, 0) scale(0.256); }
+  93%, 100% { opacity: 1; transform: translate3d(32px, -34px, 0) scale(0.285); }
 }
 
 /* Persistent 4-Step Header: starts centred with title & builds in 1-by-1, then glides smoothly to the top */
@@ -3841,8 +3841,8 @@ button, a {
 }
 
 .voc-seg-1 { left: 338px; width: 72px;  background: linear-gradient(90deg, #a5d0ff, #a0f5e7); }
-.voc-seg-2 { left: 554px; width: 74px;  background: linear-gradient(90deg, #a0f5e7, #a5d0ff); }
-.voc-seg-3 { left: 932px; width: 147px; background: linear-gradient(90deg, #a5d0ff, #a0f5e7); }
+.voc-seg-2 { left: 554px; width: 168px; background: linear-gradient(90deg, #a0f5e7, #a5d0ff); }
+.voc-seg-3 { left: 838px; width: 241px; background: linear-gradient(90deg, #a5d0ff, #a0f5e7); }
 .voc-seg-4 { left: 1582px; width: 130px; background: linear-gradient(90deg, #a0f5e7, #ffcbdf); }
 
 .voc-pano-viewport.is-cruising .voc-seg-1 { animation: segDraw1 35s linear 1 forwards; }
@@ -3859,7 +3859,8 @@ button, a {
 @keyframes segDraw2 {
   0%, 23%   { opacity: 0; transform: scaleX(0); }
   24%       { opacity: 1; transform: scaleX(0.05); }
-  27%, 100% { opacity: 1; transform: scaleX(1); }
+  27%, 38%  { opacity: 1; transform: scaleX(0.44); }
+  42%, 100% { opacity: 1; transform: scaleX(1); }
 }
 
 @keyframes segDraw3 {
@@ -6685,7 +6686,7 @@ button:focus-visible,
 
   .voc-pano-track {
     opacity: 1 !important;
-    transform: translate3d(14px, -14px, 0) scale(0.256) !important;
+    transform: translate3d(32px, -34px, 0) scale(0.285) !important;
     animation: none !important;
   }
 

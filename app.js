@@ -1270,11 +1270,11 @@ function renderCaseStudies() {
               </div>
             </div>
           </div>
-          <div class="voc-pano-replay-wrap" id="vocPanoReplayWrap" hidden>
-            <button type="button" class="voc-replay-btn" id="vocPanoReplayBtn">
-              <span aria-hidden="true">↻</span> Replay animation
-            </button>
-          </div>
+        </div>
+        <div class="voc-pano-replay-wrap" id="vocPanoReplayWrap" hidden>
+          <button type="button" class="voc-replay-btn" id="vocPanoReplayBtn">
+            <span aria-hidden="true">↻</span> Replay animation
+          </button>
         </div>
       </div>
     `;
