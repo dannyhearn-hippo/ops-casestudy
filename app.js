@@ -1515,15 +1515,15 @@ function renderCaseStudies() {
 
   const PRODUCT_REELS = {
     'app-reops': {
-      srText: 'Product demo of the Research Operations Power App: Recruit from a single searchable participant panel, automatically send invitation emails and capture online GDPR consent forms, let participants pick a self-service time slot that syncs straight to Outlook and Microsoft Teams diaries, and track consent and booked sessions in one live study view.',
+      srText: 'Product demo of the Research Operations Power App: Starting with a team needing to recruit 8 people for a usability study next week, the researcher searches and filters the participant panel, selects and invites matching participants, participants receive an email and click the link to sign GDPR consent and book a session that syncs to Outlook and Teams, and the user researcher\'s study dashboard updates automatically.',
       beats: [
         {
-          duration: 3000,
+          duration: 3100,
           html: `
             <div class="pd-title-card">
               <span class="pd-title-kicker">Research Operations App</span>
-              <h4>Recruit from one <strong>participant panel.</strong><br/>Zero spreadsheets.</h4>
-              <p>Filter by role, send invites, and manage consent in one place.</p>
+              <h4>We need to recruit <strong>8 people</strong><br/>for a study next week.</h4>
+              <p>From finding the right users to confirmed bookings, without spreadsheets.</p>
             </div>
           `
         },
@@ -1531,7 +1531,7 @@ function renderCaseStudies() {
           duration: 5600,
           html: `
             <div class="pd-ui-stage">
-              <span class="pd-scene-pill"><i></i> 01 · Recruit from participant panel</span>
+              <span class="pd-scene-pill"><i></i> 01 · Search, filter &amp; invite from participant panel</span>
               <div class="pd-window zoom-top-left">
                 <div class="pd-win-bar">
                   <span class="pd-win-dots"><i></i><i></i><i></i></span>
@@ -1545,9 +1545,9 @@ function renderCaseStudies() {
                   <div class="pd-pa-toprow">
                     <div>
                       <h5>Participant Panel</h5>
-                      <small>Searchable participant panel · Filtered to eligible contacts</small>
+                      <small>Searchable participant panel · Filtered to matching users</small>
                     </div>
-                    <span class="pd-gds-btn is-pulse">Send invitations (3)</span>
+                    <span class="pd-gds-btn is-pulse">Invite to study (3)</span>
                   </div>
                   <div class="pd-search-mock">
                     <span aria-hidden="true">🔍</span>
@@ -1584,27 +1584,26 @@ function renderCaseStudies() {
                       <span class="pd-badge pd-badge-green">Matched</span>
                     </div>
                   </div>
-                  <div class="pd-toast">${MS_ICONS.powerAutomate} 3 invitation emails queued via Power Automate</div>
+                  <div class="pd-toast">${MS_ICONS.powerAutomate} 3 study invitation emails sent via Power Automate</div>
                 </div>
               </div>
             </div>
           `
         },
         {
-          duration: 2800,
+          duration: 2700,
           html: `
             <div class="pd-title-card">
-              <span class="pd-title-kicker">Automated Invites &amp; Consent</span>
-              <h4>Emails sent automatically.<br/><strong>GDPR consent captured online.</strong></h4>
-              <p>Participants review information and sign consent before booking.</p>
+              <span class="pd-title-kicker">Participant Experience</span>
+              <h4>User gets the email, signs <strong>GDPR consent</strong>,<br/>and books a session.</h4>
             </div>
           `
         },
         {
-          duration: 5800,
+          duration: 5600,
           html: `
             <div class="pd-ui-stage">
-              <span class="pd-scene-pill"><i></i> 02 · Automated invite email &amp; GDPR consent form</span>
+              <span class="pd-scene-pill"><i></i> 02 · Participant clicks email link &amp; signs GDPR consent</span>
               <div class="pd-window zoom-right">
                 <div class="pd-win-bar">
                   <span class="pd-win-dots"><i></i><i></i><i></i></span>
@@ -1617,13 +1616,13 @@ function renderCaseStudies() {
                 <div class="pd-pa-body">
                   <div class="pd-diary-split">
                     <div class="pd-diary-box">
-                      <h6>Automated Invite Email <span>Outlook</span></h6>
+                      <h6>Invitation Email <span>Outlook</span></h6>
                       <div class="pd-email-meta">
                         <strong>To:</strong> Sarah Jenkins<br/>
-                        <strong>Subject:</strong> Invitation: 30-min usability session
+                        <strong>Subject:</strong> Join next week's usability study
                       </div>
-                      <p class="pd-email-body">Hello Sarah, please confirm your GDPR consent and choose a session slot that suits your diary:</p>
-                      <span class="pd-email-cta">Review consent &amp; book slot</span>
+                      <p class="pd-email-body">Hello Sarah, click below to review GDPR consent and pick a 30-minute session slot:</p>
+                      <span class="pd-email-cta">Open consent &amp; booking link</span>
                     </div>
                     <div class="pd-diary-box">
                       <h6>GDPR Consent Form <span>Sarah J.</span></h6>
@@ -1638,27 +1637,17 @@ function renderCaseStudies() {
                       <span class="pd-gds-btn is-pulse" style="margin-top:4px;">Submit consent</span>
                     </div>
                   </div>
-                  <div class="pd-toast">${MS_ICONS.powerAutomate} Signed GDPR consent logged · Booking page unlocked</div>
+                  <div class="pd-toast">${MS_ICONS.powerAutomate} Consent recorded · Self-service booking page opened</div>
                 </div>
               </div>
             </div>
           `
         },
         {
-          duration: 2800,
-          html: `
-            <div class="pd-title-card">
-              <span class="pd-title-kicker">Self-Service Booking Page</span>
-              <h4>Participants pick a slot.<br/><strong>Diaries sync automatically.</strong></h4>
-              <p>No more back-and-forth email chains to find a time.</p>
-            </div>
-          `
-        },
-        {
-          duration: 5800,
+          duration: 5600,
           html: `
             <div class="pd-ui-stage">
-              <span class="pd-scene-pill"><i></i> 03 · Self-service booking page &amp; diary sync</span>
+              <span class="pd-scene-pill"><i></i> 03 · Participant books session &amp; diaries sync</span>
               <div class="pd-window zoom-right">
                 <div class="pd-win-bar">
                   <span class="pd-win-dots"><i></i><i></i><i></i></span>
@@ -1679,7 +1668,7 @@ function renderCaseStudies() {
                       </div>
                     </div>
                     <div class="pd-diary-box">
-                      <h6>Facilitator Outlook Diary <span>Tue 14 Oct</span></h6>
+                      <h6>Researcher Outlook Diary <span>Tue 14 Oct</span></h6>
                       <div class="pd-cal-grid">
                         <div class="pd-cal-row">
                           <span>09:00</span>
@@ -1705,11 +1694,11 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 2600,
+          duration: 2500,
           html: `
             <div class="pd-title-card">
-              <span class="pd-title-kicker">Live Study View</span>
-              <h4>Consent and bookings.<br/><strong>Always up to date.</strong></h4>
+              <span class="pd-title-kicker">User Researcher Dashboard</span>
+              <h4>Study dashboard updates<br/><strong>automatically in real time.</strong></h4>
             </div>
           `
         },
@@ -1717,7 +1706,7 @@ function renderCaseStudies() {
           duration: 5400,
           html: `
             <div class="pd-ui-stage">
-              <span class="pd-scene-pill"><i></i> 04 · Live study status tracker</span>
+              <span class="pd-scene-pill"><i></i> 04 · User Researcher live study dashboard</span>
               <div class="pd-window zoom-center">
                 <div class="pd-win-bar">
                   <span class="pd-win-dots"><i></i><i></i><i></i></span>
@@ -1725,15 +1714,15 @@ function renderCaseStudies() {
                 </div>
                 <div class="pd-pa-header">
                   <strong>UK Gov Dept</strong>
-                  <span>Research Operations · Active Study</span>
+                  <span>Research Operations · Study Dashboard</span>
                 </div>
                 <div class="pd-pa-body">
                   <div class="pd-pa-toprow">
                     <div>
-                      <h5>Daily dashboard usability round 4</h5>
-                      <small>8 of 8 sessions confirmed · All GDPR forms signed</small>
+                      <h5>Next Week's Usability Study</h5>
+                      <small>8 of 8 participants booked &amp; consented · Ready to run</small>
                     </div>
-                    <span class="pd-badge pd-badge-green">Ready to run</span>
+                    <span class="pd-badge pd-badge-green">8 / 8 Confirmed</span>
                   </div>
                   <div class="pd-panel-table">
                     <div class="pd-panel-row is-3col">
@@ -1749,7 +1738,7 @@ function renderCaseStudies() {
                     <div class="pd-panel-row is-3col">
                       <strong>Priya Nair</strong>
                       <span>Thu 16 Oct · 11:00</span>
-                      <span class="pd-badge pd-badge-blue">Invite Accepted</span>
+                      <span class="pd-badge pd-badge-green">Booked &amp; Consented</span>
                     </div>
                   </div>
                 </div>
