@@ -1075,7 +1075,7 @@ function renderCaseStudies() {
           Animated end-to-end feedback loop for the Voice of the Customer Power Platform app in four stages:
           Stage 1 Capture User Feedback: A service user reports that published figures do not match local records, multi-period CSV exports are missing, and manual row cross-checking takes hours.
           Stage 2 Process Signals: The Voice of the Customer Power Platform app and Power Automate split feedback into tagged atomic signals across Data accuracy, Reporting, and Efficiency, logging 32 signals from 5 sources over the month.
-          Stage 3 Monthly Themes: Signals roll up into the monthly Themes to review Power App filtered by month, ranked by signal volume and source.
+          Stage 3 Monthly Thematic Report: Signals roll up into the monthly Themes to review Power App filtered by month, ranked by signal volume and source.
           Stage 4 Owned Decisions: Product teams open a theme, review underlying signals, type an agreed action, select Product Lead as owner, and save the decision to sync via Power Automate to the PMO tracker and Microsoft Teams.
         </p>
         <div class="voc-pano-stepper" id="vocPanoStepper" role="tablist" aria-label="Voice of the Customer stages">
@@ -1085,7 +1085,7 @@ function renderCaseStudies() {
             <svg class="voc-ov-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h23m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.29"><span>02</span><strong>Process Signals</strong></button>
             <svg class="voc-ov-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h23m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.54"><span>03</span><strong>Monthly Themes</strong></button>
+            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.54"><span>03</span><strong>Monthly Thematic Report</strong></button>
             <svg class="voc-ov-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h23m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.77"><span>04</span><strong>Owned Decisions</strong></button>
           </div>
@@ -1168,7 +1168,7 @@ function renderCaseStudies() {
           <!-- ZONE 3: Theme Rectangles Materialise First -> Power App Interface Appears Around Them -->
           <div class="voc-pano-zone zone-themes">
             <div class="voc-themes-prelabel" aria-hidden="true">
-              <span>October 2026 · Monthly Themes</span>
+              <span>October 2026 · Monthly Thematic Report</span>
             </div>
             <div class="faux-browser voc-live-mock voc-themes-shell" style="opacity:1;transform:none;">
               <div class="faux-browser-bar voc-ui-chrome">
