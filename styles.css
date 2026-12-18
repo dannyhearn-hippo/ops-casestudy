@@ -6856,15 +6856,15 @@ button:focus-visible,
 }
 
 .pd-beat.is-active .pd-window.zoom-top-left {
-  animation: pdCameraTL 4.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: pdCameraTL 5.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .pd-beat.is-active .pd-window.zoom-right {
-  animation: pdCameraRight 4.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: pdCameraRight 5.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .pd-beat.is-active .pd-window.zoom-center {
-  animation: pdCameraCenter 4.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: pdCameraCenter 5.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes pdCameraTL {
@@ -7034,7 +7034,7 @@ button:focus-visible,
 
 .pd-panel-row {
   display: grid;
-  grid-template-columns: 18px 1.25fr 1fr auto;
+  grid-template-columns: 18px 1.25fr 1fr 112px;
   align-items: center;
   gap: 8px;
   padding: 6px 9px;
@@ -7043,6 +7043,65 @@ button:focus-visible,
   background: #ffffff;
   font-size: 10.5px;
 }
+
+.pd-panel-row.is-3col {
+  grid-template-columns: 1.1fr 1fr 124px;
+}
+
+.pd-panel-row > span:nth-last-child(2) {
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.pd-panel-row .pd-badge {
+  text-align: center;
+  justify-self: stretch;
+}
+
+/* ReOps: Email Invite + GDPR Consent Form Split */
+.pd-email-meta {
+  font-size: 9px;
+  color: #4c627a;
+  line-height: 1.45;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #dde4e6;
+}
+
+.pd-email-body {
+  font-size: 9.5px;
+  color: #0b0c0c;
+  line-height: 1.45;
+  margin: 0 0 8px;
+}
+
+.pd-email-cta {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: #1d70b8;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.pd-consent-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 5px 7px;
+  border-radius: 5px;
+  background: #ffffff;
+  border: 1px solid #dde4e6;
+  font-size: 9px;
+  color: #0b0c0c;
+  margin-bottom: 5px;
+}
+
+.pd-beat.is-active .pd-consent-item.c1 .pd-check { animation: pdCheckOn 0.25s ease 1.05s forwards; }
+.pd-beat.is-active .pd-consent-item.c2 .pd-check { animation: pdCheckOn 0.25s ease 1.55s forwards; }
+.pd-beat.is-active .pd-consent-item.c1 { animation: pdRowPick 0.3s ease 1.05s forwards; }
+.pd-beat.is-active .pd-consent-item.c2 { animation: pdRowPick 0.3s ease 1.55s forwards; }
 
 .pd-check {
   width: 14px;
@@ -7064,6 +7123,33 @@ button:focus-visible,
 .pd-beat.is-active .pd-panel-row.pick-1 .pd-check { animation: pdCheckOn 0.25s ease 1.3s forwards; }
 .pd-beat.is-active .pd-panel-row.pick-2 .pd-check { animation: pdCheckOn 0.25s ease 1.6s forwards; }
 .pd-beat.is-active .pd-panel-row.pick-3 .pd-check { animation: pdCheckOn 0.25s ease 1.9s forwards; }
+
+.pd-panel-row.filter-out {
+  max-height: 44px;
+  overflow: hidden;
+}
+
+.pd-beat.is-active .pd-panel-row.filter-out {
+  animation: pdFilterOut 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.78s forwards;
+}
+
+@keyframes pdFilterOut {
+  0%   { opacity: 1; max-height: 44px; padding-top: 6px; padding-bottom: 6px; border-width: 1px; }
+  100% { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; border-width: 0; margin-top: -5px; }
+}
+
+.pd-search-mock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  margin-bottom: 7px;
+  border: 1.5px solid #0b0c0c;
+  border-radius: 5px;
+  background: #ffffff;
+  font-size: 9.5px;
+  color: #3b4f66;
+}
 
 @keyframes pdRowPick {
   to { background: #eef6ff; border-color: #1d70b8; }

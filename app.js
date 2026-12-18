@@ -1508,20 +1508,20 @@ function renderCaseStudies() {
 
   const PRODUCT_REELS = {
     'app-reops': {
-      srText: 'Product demo of the Research Operations Power App: Recruit from the 400+ participant panel by role and GDPR consent, let participants pick a self-service time slot that syncs straight to Outlook and Microsoft Teams diaries, and track consent and booked sessions in one live study view.',
+      srText: 'Product demo of the Research Operations Power App: Recruit from a single searchable participant panel, automatically send invitation emails and capture online GDPR consent forms, let participants pick a self-service time slot that syncs straight to Outlook and Microsoft Teams diaries, and track consent and booked sessions in one live study view.',
       beats: [
         {
-          duration: 2100,
+          duration: 3000,
           html: `
             <div class="pd-title-card">
               <span class="pd-title-kicker">Research Operations App</span>
-              <h4>Recruit from <strong>400+ participants.</strong><br/>Zero spreadsheets.</h4>
-              <p>Filter by role, check GDPR consent, and send invites in seconds.</p>
+              <h4>Recruit from one <strong>participant panel.</strong><br/>Zero spreadsheets.</h4>
+              <p>Filter by role, send invites, and manage consent in one place.</p>
             </div>
           `
         },
         {
-          duration: 4400,
+          duration: 5600,
           html: `
             <div class="pd-ui-stage">
               <span class="pd-scene-pill"><i></i> 01 · Recruit from participant panel</span>
@@ -1538,56 +1538,120 @@ function renderCaseStudies() {
                   <div class="pd-pa-toprow">
                     <div>
                       <h5>Participant Panel</h5>
-                      <small>412 active panel members · Filtered to eligible contacts</small>
+                      <small>Searchable participant panel · Filtered to eligible contacts</small>
                     </div>
-                    <span class="pd-gds-btn is-pulse">Send booking invites (3)</span>
+                    <span class="pd-gds-btn is-pulse">Send invitations (3)</span>
+                  </div>
+                  <div class="pd-search-mock">
+                    <span aria-hidden="true">🔍</span>
+                    <span>Filter by role, region, or accessibility need...</span>
                   </div>
                   <div class="pd-filter-bar">
                     <span class="pd-filter-chip chip-a">Role: Service Lead</span>
-                    <span class="pd-filter-chip chip-b">GDPR Consent: Signed</span>
+                    <span class="pd-filter-chip chip-b">Region: North &amp; Midlands</span>
                     <span class="pd-filter-chip">Not contacted recently</span>
                   </div>
                   <div class="pd-panel-table">
+                    <div class="pd-panel-row filter-out">
+                      <span class="pd-check">✓</span>
+                      <strong>Tom Hughes</strong>
+                      <span>Policy Advisor · South</span>
+                      <span class="pd-badge pd-badge-amber">Other role</span>
+                    </div>
                     <div class="pd-panel-row pick-1">
                       <span class="pd-check">✓</span>
                       <strong>Sarah Jenkins</strong>
-                      <span>Regional Service Lead</span>
-                      <span class="pd-badge pd-badge-green">GDPR Signed</span>
+                      <span>Service Lead · North</span>
+                      <span class="pd-badge pd-badge-green">Matched</span>
                     </div>
                     <div class="pd-panel-row pick-2">
                       <span class="pd-check">✓</span>
                       <strong>David Patel</strong>
-                      <span>Local Data Manager</span>
-                      <span class="pd-badge pd-badge-green">GDPR Signed</span>
+                      <span>Service Lead · Midlands</span>
+                      <span class="pd-badge pd-badge-green">Matched</span>
                     </div>
                     <div class="pd-panel-row pick-3">
                       <span class="pd-check">✓</span>
                       <strong>Priya Nair</strong>
-                      <span>Operations Lead</span>
-                      <span class="pd-badge pd-badge-green">GDPR Signed</span>
+                      <span>Service Lead · North</span>
+                      <span class="pd-badge pd-badge-green">Matched</span>
                     </div>
                   </div>
-                  <div class="pd-toast">${MS_ICONS.powerAutomate} 3 self-service booking invites sent via Power Automate</div>
+                  <div class="pd-toast">${MS_ICONS.powerAutomate} 3 invitation emails queued via Power Automate</div>
                 </div>
               </div>
             </div>
           `
         },
         {
-          duration: 1900,
+          duration: 2800,
           html: `
             <div class="pd-title-card">
-              <span class="pd-title-kicker">Self-Service Scheduling</span>
+              <span class="pd-title-kicker">Automated Invites &amp; Consent</span>
+              <h4>Emails sent automatically.<br/><strong>GDPR consent captured online.</strong></h4>
+              <p>Participants review information and sign consent before booking.</p>
+            </div>
+          `
+        },
+        {
+          duration: 5800,
+          html: `
+            <div class="pd-ui-stage">
+              <span class="pd-scene-pill"><i></i> 02 · Automated invite email &amp; GDPR consent form</span>
+              <div class="pd-window zoom-right">
+                <div class="pd-win-bar">
+                  <span class="pd-win-dots"><i></i><i></i><i></i></span>
+                  <span>outlook.office.com · forms.office.com / research-consent</span>
+                </div>
+                <div class="pd-pa-header">
+                  <strong>UK Gov Dept</strong>
+                  <span>Participant Invitation &amp; Online GDPR Consent</span>
+                </div>
+                <div class="pd-pa-body">
+                  <div class="pd-diary-split">
+                    <div class="pd-diary-box">
+                      <h6>Automated Invite Email <span>Outlook</span></h6>
+                      <div class="pd-email-meta">
+                        <strong>To:</strong> Sarah Jenkins<br/>
+                        <strong>Subject:</strong> Invitation: 30-min usability session
+                      </div>
+                      <p class="pd-email-body">Hello Sarah, please confirm your GDPR consent and choose a session slot that suits your diary:</p>
+                      <span class="pd-email-cta">Review consent &amp; book slot</span>
+                    </div>
+                    <div class="pd-diary-box">
+                      <h6>GDPR Consent Form <span>Sarah J.</span></h6>
+                      <div class="pd-consent-item c1">
+                        <span class="pd-check">✓</span>
+                        <span>I agree to take part and have my session notes recorded.</span>
+                      </div>
+                      <div class="pd-consent-item c2">
+                        <span class="pd-check">✓</span>
+                        <span>I understand how my data is stored and can withdraw anytime.</span>
+                      </div>
+                      <span class="pd-gds-btn is-pulse" style="margin-top:4px;">Submit consent</span>
+                    </div>
+                  </div>
+                  <div class="pd-toast">${MS_ICONS.powerAutomate} Signed GDPR consent logged · Booking page unlocked</div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          duration: 2800,
+          html: `
+            <div class="pd-title-card">
+              <span class="pd-title-kicker">Self-Service Booking Page</span>
               <h4>Participants pick a slot.<br/><strong>Diaries sync automatically.</strong></h4>
               <p>No more back-and-forth email chains to find a time.</p>
             </div>
           `
         },
         {
-          duration: 4500,
+          duration: 5800,
           html: `
             <div class="pd-ui-stage">
-              <span class="pd-scene-pill"><i></i> 02 · Self-service booking &amp; diary sync</span>
+              <span class="pd-scene-pill"><i></i> 03 · Self-service booking page &amp; diary sync</span>
               <div class="pd-window zoom-right">
                 <div class="pd-win-bar">
                   <span class="pd-win-dots"><i></i><i></i><i></i></span>
@@ -1634,7 +1698,7 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 1800,
+          duration: 2600,
           html: `
             <div class="pd-title-card">
               <span class="pd-title-kicker">Live Study View</span>
@@ -1643,10 +1707,10 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 3800,
+          duration: 5400,
           html: `
             <div class="pd-ui-stage">
-              <span class="pd-scene-pill"><i></i> 03 · Live study status tracker</span>
+              <span class="pd-scene-pill"><i></i> 04 · Live study status tracker</span>
               <div class="pd-window zoom-center">
                 <div class="pd-win-bar">
                   <span class="pd-win-dots"><i></i><i></i><i></i></span>
@@ -1665,17 +1729,17 @@ function renderCaseStudies() {
                     <span class="pd-badge pd-badge-green">Ready to run</span>
                   </div>
                   <div class="pd-panel-table">
-                    <div class="pd-panel-row" style="grid-template-columns:1.2fr 1fr auto;">
+                    <div class="pd-panel-row is-3col">
                       <strong>Sarah Jenkins</strong>
                       <span>Tue 14 Oct · 10:00</span>
                       <span class="pd-badge pd-badge-green">Booked &amp; Consented</span>
                     </div>
-                    <div class="pd-panel-row" style="grid-template-columns:1.2fr 1fr auto;">
+                    <div class="pd-panel-row is-3col">
                       <strong>David Patel</strong>
                       <span>Wed 15 Oct · 14:30</span>
                       <span class="pd-badge pd-badge-green">Booked &amp; Consented</span>
                     </div>
-                    <div class="pd-panel-row" style="grid-template-columns:1.2fr 1fr auto;">
+                    <div class="pd-panel-row is-3col">
                       <strong>Priya Nair</strong>
                       <span>Thu 16 Oct · 11:00</span>
                       <span class="pd-badge pd-badge-blue">Invite Accepted</span>
@@ -1692,7 +1756,7 @@ function renderCaseStudies() {
       srText: 'Product demo of the Service Front Door Power App: Structured work requests move through a seven-stage workflow, teams complete T-shirt sizing 83 percent faster, requests land on a Now Next Later roadmap, and governance sign-off syncs directly to the delivery backlog.',
       beats: [
         {
-          duration: 2100,
+          duration: 3000,
           html: `
             <div class="pd-title-card">
               <span class="pd-title-kicker">Service Front Door App</span>
@@ -1702,7 +1766,7 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 4400,
+          duration: 5600,
           html: `
             <div class="pd-ui-stage">
               <span class="pd-scene-pill"><i></i> 01 · Seven-stage triage &amp; sizing</span>
@@ -1744,7 +1808,7 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 1900,
+          duration: 2800,
           html: `
             <div class="pd-title-card">
               <span class="pd-title-kicker">Transparent Prioritisation</span>
@@ -1753,7 +1817,7 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 4400,
+          duration: 5600,
           html: `
             <div class="pd-ui-stage">
               <span class="pd-scene-pill"><i></i> 02 · Prioritised roadmap</span>
@@ -1800,7 +1864,7 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 1800,
+          duration: 2600,
           html: `
             <div class="pd-title-card">
               <span class="pd-title-kicker">Governance &amp; Outcomes</span>
@@ -1809,7 +1873,7 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 3800,
+          duration: 5400,
           html: `
             <div class="pd-ui-stage">
               <span class="pd-scene-pill"><i></i> 03 · Governance sign-off &amp; evaluation</span>
@@ -1831,12 +1895,12 @@ function renderCaseStudies() {
                     <span class="pd-gds-btn is-pulse">Approve for build</span>
                   </div>
                   <div class="pd-panel-table">
-                    <div class="pd-panel-row" style="grid-template-columns:1.2fr 1fr auto;">
+                    <div class="pd-panel-row is-3col">
                       <strong>Strategic alignment</strong>
                       <span>Statutory reporting priority</span>
                       <span class="pd-badge pd-badge-green">Verified</span>
                     </div>
-                    <div class="pd-panel-row" style="grid-template-columns:1.2fr 1fr auto;">
+                    <div class="pd-panel-row is-3col">
                       <strong>Approver</strong>
                       <span>Service Owner</span>
                       <span class="pd-badge pd-badge-green">Approved</span>
@@ -1854,7 +1918,7 @@ function renderCaseStudies() {
       srText: 'Product demo of the Project Planner Power App: Live multi-team Gantt delivery plan synced directly from Azure DevOps, automated portfolio data quality checks flagging missing dates before boards meet, and one-click monthly governance board pack exports.',
       beats: [
         {
-          duration: 2100,
+          duration: 3000,
           html: `
             <div class="pd-title-card">
               <span class="pd-title-kicker">Project Planner App</span>
@@ -1864,7 +1928,7 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 4400,
+          duration: 5600,
           html: `
             <div class="pd-ui-stage">
               <span class="pd-scene-pill"><i></i> 01 · Live multi-team Gantt synced from Azure DevOps</span>
@@ -1910,7 +1974,7 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 1900,
+          duration: 2800,
           html: `
             <div class="pd-title-card">
               <span class="pd-title-kicker">Built-in Guardrails</span>
@@ -1919,7 +1983,7 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 4400,
+          duration: 5600,
           html: `
             <div class="pd-ui-stage">
               <span class="pd-scene-pill"><i></i> 02 · Automated portfolio data quality checks</span>
@@ -1941,17 +2005,17 @@ function renderCaseStudies() {
                     <span class="pd-gds-btn is-pulse">Notify squad owner</span>
                   </div>
                   <div class="pd-panel-table">
-                    <div class="pd-panel-row" style="grid-template-columns:1.25fr 1fr auto;">
+                    <div class="pd-panel-row is-3col">
                       <strong>Multi-period CSV export</strong>
                       <span>Dates &amp; RAG verified</span>
                       <span class="pd-badge pd-badge-green">Passed</span>
                     </div>
-                    <div class="pd-panel-row pick-1" style="grid-template-columns:1.25fr 1fr auto;">
+                    <div class="pd-panel-row is-3col pick-1">
                       <strong>Partner 2FA refresh</strong>
                       <span>Target date updated</span>
                       <span class="pd-badge pd-badge-amber">Flagged</span>
                     </div>
-                    <div class="pd-panel-row" style="grid-template-columns:1.25fr 1fr auto;">
+                    <div class="pd-panel-row is-3col">
                       <strong>Reconciliation API</strong>
                       <span>Dependencies linked</span>
                       <span class="pd-badge pd-badge-green">Passed</span>
@@ -1964,7 +2028,7 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 1800,
+          duration: 2600,
           html: `
             <div class="pd-title-card">
               <span class="pd-title-kicker">One-Click Governance</span>
@@ -1973,7 +2037,7 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 3800,
+          duration: 5400,
           html: `
             <div class="pd-ui-stage">
               <span class="pd-scene-pill"><i></i> 03 · Senior leadership governance summary</span>
