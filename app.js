@@ -1081,13 +1081,13 @@ function renderCaseStudies() {
         <div class="voc-pano-stepper" id="vocPanoStepper" role="tablist" aria-label="Voice of the Customer stages">
           <div class="voc-pano-main-title">Voice of the Customer: End-to-End Feedback Loop</div>
           <div class="voc-pano-step-row">
-            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.12"><span>01</span><strong>Share Feedback</strong><small>Multi-channel intake</small></button>
+            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.12"><span>01</span><strong>Share Feedback</strong></button>
             <svg class="voc-ov-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h23m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.29"><span>02</span><strong>Process Signals</strong><small>Power Platform &amp; MS Lists</small></button>
+            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.29"><span>02</span><strong>Process Signals</strong></button>
             <svg class="voc-ov-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h23m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.54"><span>03</span><strong>Monthly Themes</strong><small>Ranked in Power Apps</small></button>
+            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.54"><span>03</span><strong>Monthly Themes</strong></button>
             <svg class="voc-ov-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h23m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.77"><span>04</span><strong>Owned Decisions</strong><small>Synced via Power Automate</small></button>
+            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.77"><span>04</span><strong>Owned Decisions</strong></button>
           </div>
         </div>
         <div class="voc-pano-track" id="vocPanoTrack" aria-hidden="true">
