@@ -653,12 +653,12 @@ function renderCaseStudies() {
     {
       id: 'app-reops',
       name: 'Research Operations App',
-      summary: 'Centralises participant recruitment, GDPR consent, session booking, and cooling-off rules for a panel of over 400 users.',
+      summary: 'Centralises participant recruitment, GDPR consent, and session booking for a panel of over 400 users.',
       features: [
         'Single searchable participant panel replacing scattered recruitment spreadsheets',
         'Automated GDPR consent requests and self-service booking invites via Power Automate',
         'Live facilitator view tracking invited, consented, booked, and interviewed statuses',
-        'Built-in 45-day cooling-off rules so the same users are never over-researched'
+        'Automatic contact spacing so the same users are never asked to take part too often'
       ],
       stat: '400+',
       statLabel: 'panel members managed with automated GDPR consent',
@@ -1137,32 +1137,32 @@ function renderCaseStudies() {
       }
     },
     'app-reops': {
-      srText: 'Animated end-to-end recruitment loop for the Research Operations Power Platform app in four stages: Stage 1 Request Research: A user researcher requests 8 service leads for next week\'s usability study with GDPR consent confirmed and outside the 45-day cooldown. Stage 2 Match Eligible Panel: The Research Operations Power Platform app filters 400+ panel members by eligibility, GDPR consent, and 45-day cooling-off rules. Stage 3 Active Studies: Studies appear in the Research Operations Power App showing booked and invited participant counts. Stage 4 Book & Sync Consent: Facilitators confirm a booked slot, record session notes, assign User Researcher as facilitator, and sync Outlook, Teams, and cooldown dates via Power Automate.',
+      srText: 'Animated end-to-end recruitment loop for the Research Operations Power Platform app in four stages: Stage 1 Request Research: A user researcher requests 8 service leads for next week\'s usability study with GDPR consent confirmed and without inviting people who took part recently. Stage 2 Match Eligible Panel: The Research Operations Power Platform app filters 400+ panel members by role, GDPR consent, and recent participation. Stage 3 Active Studies: Studies appear in the Research Operations Power App showing booked and invited participant counts. Stage 4 Book & Sync Consent: Facilitators confirm a booked slot, record session notes, assign User Researcher as facilitator, and sync Outlook and Teams via Power Automate.',
       ariaLabel: 'Research Operations stages',
       mainTitle: 'Research Operations: End-to-End Recruitment Loop',
       steps: ['Request Research', 'Match Eligible Panel', 'Active Studies', 'Book &amp; Sync Consent'],
       userRole: 'User Researcher',
-      userQuote: '"We need 8 service leads for next week\'s usability study, with GDPR consent confirmed and no one inside their 45-day cooldown."',
+      userQuote: '"We need 8 service leads for next week\'s usability study, with GDPR consent confirmed and without inviting people who took part recently."',
       hubTitle: 'Research<br/>Operations',
       signalKicker: 'Matched eligible panel',
       extraTop: [
-        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Eligible', text: 'Claire Evans · Regional Lead · 78d since last' },
+        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Eligible', text: 'Claire Evans · Regional Lead · Not contacted recently' },
         { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'Consented', text: 'Tom Hughes · Policy Advisor · GDPR signed' },
-        { wb: 'wb-pink', tagClass: 'tag-pink', tag: 'Available', text: 'Amira Khan · Service Admin · Outside 45d' },
-        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Eligible', text: 'Ben Morris · Reporting Lead · 91d since last' }
+        { wb: 'wb-pink', tagClass: 'tag-pink', tag: 'Available', text: 'Amira Khan · Service Admin · Ready to invite' },
+        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Eligible', text: 'Ben Morris · Reporting Lead · Eligible for study' }
       ],
       coreSignals: [
-        { tagClass: 'tag-blue', tag: 'Eligible', text: 'Sarah Jenkins · Service Lead · Last session 62d ago' },
+        { tagClass: 'tag-blue', tag: 'Eligible', text: 'Sarah Jenkins · Service Lead · Eligible to invite' },
         { tagClass: 'tag-mint', tag: 'Consented', text: 'David Patel · Data Manager · GDPR signed' },
-        { tagClass: 'tag-pink', tag: 'Available', text: 'Priya Nair · Ops Lead · Outside 45d cooldown' }
+        { tagClass: 'tag-pink', tag: 'Available', text: 'Priya Nair · Ops Lead · Available next week' }
       ],
       extraBottom: [
         { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'Consented', text: 'Rachel Green · Local Lead · GDPR signed' },
-        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Eligible', text: 'James Wright · Data Officer · 54d since last' },
-        { wb: 'wb-pink', tagClass: 'tag-pink', tag: 'Available', text: 'Hannah Lee · Delivery Support · Outside 45d' },
+        { wb: 'wb-blue', tagClass: 'tag-blue', tag: 'Eligible', text: 'James Wright · Data Officer · Eligible to invite' },
+        { wb: 'wb-pink', tagClass: 'tag-pink', tag: 'Available', text: 'Hannah Lee · Delivery Support · Ready to invite' },
         { wb: 'wb-mint', tagClass: 'tag-mint', tag: 'Consented', text: 'Owen Brooks · Ops Manager · GDPR signed' }
       ],
-      crowdCount: '400+ panel members filtered with 45-day cooldown rules',
+      crowdCount: '400+ panel members filtered by role and consent',
       prelabel: 'October 2026 · Active Studies',
       stage3: {
         url: 'apps.powerapps.com / research-operations / studies',
@@ -1186,9 +1186,9 @@ function renderCaseStudies() {
         leftKicker: 'Booked participants (8)',
         leftCards: [
           { head: 'Sarah Jenkins · Tue 10:00', body: '"GDPR consent signed · Teams link sent."' },
-          { head: 'David Patel · Wed 14:30', body: '"Self-service slot confirmed · Cooldown set."' }
+          { head: 'David Patel · Wed 14:30', body: '"Self-service slot confirmed · Diary updated."' }
         ],
-        rightKicker: 'Confirm session &amp; cooldown',
+        rightKicker: 'Confirm session &amp; booking',
         field1Label: 'Consent status',
         field1Val: 'GDPR signed',
         field2Label: 'Session note',
