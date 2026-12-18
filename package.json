@@ -1,0 +1,12 @@
+{
+  "name": "hippo-ops-casestudy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hippo Digital AI-assisted operational tools case study showcase",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
