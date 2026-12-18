@@ -5448,6 +5448,16 @@ button, a {
   align-items: stretch;
 }
 
+.blueprint-stage-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.blueprint-stage-col .blueprint-stage {
+  flex: 1;
+}
+
 .blueprint-steps {
   display: flex;
   flex-direction: column;
