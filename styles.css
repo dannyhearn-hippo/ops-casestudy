@@ -2780,8 +2780,8 @@ button, a {
 
 .ms-showcase-grid {
   display: grid;
-  grid-template-columns: 0.78fr 1.22fr;
-  gap: 60px;
+  grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
+  gap: 40px;
   align-items: start;
 }
 
@@ -5252,13 +5252,13 @@ button, a {
 .ms-visual-card {
   background: radial-gradient(ellipse at 50% 0%, #ffffff 0%, #eef3f5 62%, #e1e8eb 100%);
   border-radius: 18px;
-  padding: 20px;
+  padding: 16px;
   border: 1px solid var(--grey);
   box-shadow: 0 20px 48px rgba(12, 35, 64, 0.08);
 }
 
 .ms-visual-viewport {
-  aspect-ratio: 16 / 12.2;
+  aspect-ratio: 16 / 11;
   border-radius: 10px;
   overflow: hidden;
   display: flex;
