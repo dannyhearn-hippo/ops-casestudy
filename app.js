@@ -1130,7 +1130,6 @@ function renderCaseStudies() {
             </div>
             <small>POWER PLATFORM</small>
             <strong>Voice of the<br/>Customer</strong>
-            <em class="voc-pa-chip">Power Automate</em>
           </div>
 
           <!-- ZONE 2: Signals Appear Cleanly Out of the Power Platform Circle -->
