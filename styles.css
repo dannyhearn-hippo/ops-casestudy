@@ -3559,6 +3559,7 @@ button, a {
 .voc-pano-viewport.is-paused .voc-pano-track,
 .voc-pano-viewport.is-paused .voc-gap-line,
 .voc-pano-viewport.is-paused .voc-pano-stepper,
+.voc-pano-viewport.is-paused .voc-pano-title-intro,
 .voc-pano-viewport.is-paused .voc-diode,
 .voc-pano-viewport.is-paused .voc-pano-zone,
 .voc-pano-viewport.is-paused .voc-user-quote,
@@ -3605,7 +3606,37 @@ button, a {
   93%, 100% { opacity: 1; transform: translate3d(32px, -12px, 0) scale(0.285); }
 }
 
-/* Persistent 4-Step Header: starts centred with title & builds in 1-by-1, then glides smoothly to the top */
+/* Opening Kinetic Title Card (matches Research Ops, Front Door, Project Planner) */
+.voc-pano-title-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 24px;
+  pointer-events: none;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.voc-pano-title-intro .pd-title-kicker,
+.voc-pano-title-intro .pd-title-card h4,
+.voc-pano-title-intro .pd-title-card p {
+  opacity: 1;
+  transform: none;
+}
+
+.voc-pano-viewport.is-cruising .voc-pano-title-intro {
+  animation: vocTitleIntro 35s cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
+}
+
+@keyframes vocTitleIntro {
+  0%, 7.8%  { opacity: 1; visibility: visible; transform: scale(1); }
+  9.8%, 100% { opacity: 0; visibility: hidden; transform: scale(1.03); }
+}
+
+/* Persistent 4-Step Header: appears at top after opening title, then glides down above finale columns */
 .voc-pano-stepper {
   position: relative;
   z-index: 10;
@@ -3615,8 +3646,9 @@ button, a {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transform: translateY(198px);
-  will-change: transform;
+  opacity: 0;
+  transform: translateY(-8px);
+  will-change: transform, opacity;
 }
 
 .voc-pano-main-title {
@@ -3640,24 +3672,14 @@ button, a {
 }
 
 @keyframes stepperIntroToTop {
-  0%, 8.5%   { transform: translateY(198px); background: transparent; border-bottom-color: transparent; }
-  12%, 89%   { transform: translateY(0px); background: rgba(5, 18, 40, 0.65); border-bottom-color: rgba(255, 255, 255, 0.08); }
-  93%, 100%  { transform: translateY(104px); background: transparent; border-bottom-color: transparent; }
+  0%, 8.2%   { opacity: 0; transform: translateY(-8px); background: transparent; border-bottom-color: transparent; }
+  10.8%, 89% { opacity: 1; transform: translateY(0px); background: rgba(5, 18, 40, 0.65); border-bottom-color: rgba(255, 255, 255, 0.08); }
+  93%, 100%  { opacity: 1; transform: translateY(104px); background: transparent; border-bottom-color: transparent; }
 }
 
-/* Sequential 1-by-1 build-in of the 4 stages while centred at the start */
-.voc-pano-viewport.is-cruising .voc-pano-step-row > :nth-child(1) { animation: stepIntro1 35s ease 1 forwards; }
-.voc-pano-viewport.is-cruising .voc-pano-step-row > :nth-child(2),
-.voc-pano-viewport.is-cruising .voc-pano-step-row > :nth-child(3) { animation: stepIntro2 35s ease 1 forwards; }
-.voc-pano-viewport.is-cruising .voc-pano-step-row > :nth-child(4),
-.voc-pano-viewport.is-cruising .voc-pano-step-row > :nth-child(5) { animation: stepIntro3 35s ease 1 forwards; }
-.voc-pano-viewport.is-cruising .voc-pano-step-row > :nth-child(6),
-.voc-pano-viewport.is-cruising .voc-pano-step-row > :nth-child(7) { animation: stepIntro4 35s ease 1 forwards; }
-
-@keyframes stepIntro1 { 0% { opacity: 0; transform: translateY(10px); } 1.8%, 100% { opacity: 1; transform: translateY(0); } }
-@keyframes stepIntro2 { 0%, 1.8% { opacity: 0; transform: translateY(10px); } 3.6%, 100% { opacity: 1; transform: translateY(0); } }
-@keyframes stepIntro3 { 0%, 3.6% { opacity: 0; transform: translateY(10px); } 5.4%, 100% { opacity: 1; transform: translateY(0); } }
-@keyframes stepIntro4 { 0%, 5.4% { opacity: 0; transform: translateY(10px); } 7.2%, 100% { opacity: 1; transform: translateY(0); } }
+.voc-pano-viewport.is-cruising .voc-pano-step-row > :nth-child(n) {
+  opacity: 1;
+}
 
 .voc-ov-step {
   position: relative;
@@ -6680,7 +6702,12 @@ button:focus-visible,
 
 /* Respect prefers-reduced-motion: show clean static overview instead of hidden/moving track */
 @media (prefers-reduced-motion: reduce) {
+  .voc-pano-title-intro {
+    display: none !important;
+  }
+
   .voc-pano-stepper {
+    opacity: 1 !important;
     transform: translateY(104px) !important;
     background: transparent !important;
     border-bottom-color: transparent !important;

@@ -1351,6 +1351,13 @@ function renderCaseStudies() {
     return `
       <div class="voc-pano-viewport" data-stop="0">
         <p class="sr-only">${cfg.srText}</p>
+        <div class="voc-pano-title-intro" aria-hidden="true">
+          <div class="pd-title-card">
+            <span class="pd-title-kicker">Voice of the Customer App</span>
+            <h4>Turn raw user feedback into<br/><strong>owned decisions.</strong></h4>
+            <p>From unstructured comments to monthly themes and tracked actions.</p>
+          </div>
+        </div>
         <div class="voc-pano-stepper" id="vocPanoStepper" role="tablist" aria-label="${cfg.ariaLabel}">
           <div class="voc-pano-main-title">${cfg.mainTitle}</div>
           <div class="voc-pano-step-row">
