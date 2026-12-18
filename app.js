@@ -660,8 +660,6 @@ function renderCaseStudies() {
         'Live facilitator view tracking invited, consented, booked, and interviewed statuses',
         'Automatic contact spacing so the same users are never asked to take part too often'
       ],
-      stat: '400+',
-      statLabel: 'panel members managed with automated GDPR consent',
       kind: 'product-reel',
       frames: [
         {
@@ -1515,15 +1513,32 @@ function renderCaseStudies() {
 
   const PRODUCT_REELS = {
     'app-reops': {
-      srText: 'Product demo of the Research Operations Power App: Starting with a team needing to recruit 8 people for a usability study next week, the researcher searches and filters the participant panel, selects and invites matching participants, participants receive an email and click the link to sign GDPR consent and book a session that syncs to Outlook and Teams, and the user researcher\'s study dashboard updates automatically.',
+      srText: 'Product demo of the Research Operations Power App: Managing user research participants. A user researcher needs to recruit 8 people in the next 2 weeks, searches and filters the participant panel, selects and invites matching users, a participant receives the Outlook email and clicks the link to sign the online GDPR consent form and book a session that syncs to Outlook and Microsoft Teams, and the user researcher\'s study dashboard updates automatically.',
       beats: [
         {
-          duration: 3100,
+          duration: 2900,
           html: `
             <div class="pd-title-card">
               <span class="pd-title-kicker">Research Operations App</span>
-              <h4>We need to recruit <strong>8 people</strong><br/>for a study next week.</h4>
-              <p>From finding the right users to confirmed bookings, without spreadsheets.</p>
+              <h4>Managing <strong>user research<br/>participants.</strong></h4>
+              <p>Recruitment, consent, and scheduling in one place.</p>
+            </div>
+          `
+        },
+        {
+          duration: 3400,
+          html: `
+            <div class="pd-story-persona">
+              <div class="pd-story-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28">
+                  <circle cx="12" cy="8" r="4" fill="currentColor" />
+                  <path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5" fill="currentColor" />
+                </svg>
+              </div>
+              <div class="pd-story-bubble">
+                <span>User Researcher</span>
+                <strong>"I need to recruit 8 people in the next 2 weeks."</strong>
+              </div>
             </div>
           `
         },
@@ -1591,53 +1606,67 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 2700,
+          duration: 4800,
           html: `
-            <div class="pd-title-card">
-              <span class="pd-title-kicker">Participant Experience</span>
-              <h4>User gets the email, signs <strong>GDPR consent</strong>,<br/>and books a session.</h4>
+            <div class="pd-ui-stage">
+              <span class="pd-scene-pill"><i></i> 02 · Participant opens invitation email</span>
+              <div class="pd-window zoom-center">
+                <div class="pd-win-bar">
+                  <span class="pd-win-dots"><i></i><i></i><i></i></span>
+                  <span>outlook.office.com / inbox / research-invitation</span>
+                </div>
+                <div class="pd-pa-header">
+                  <strong>Outlook</strong>
+                  <span>Automated Study Invitation · Power Automate</span>
+                </div>
+                <div class="pd-email-full">
+                  <div class="pd-email-full-meta">
+                    <div><strong>From:</strong> User Research Team &lt;research@gov-dept.example&gt;</div>
+                    <div><strong>To:</strong> Sarah Jenkins (Service Lead)</div>
+                    <div><strong>Subject:</strong> Invitation: Take part in a 30-minute usability session</div>
+                  </div>
+                  <p>Hello Sarah,</p>
+                  <p>We are running short user research sessions over the next two weeks to test improvements to the monthly reporting dashboard. Use the link below to review GDPR consent and pick a time slot that suits your diary:</p>
+                  <span class="pd-email-full-cta">Review consent &amp; book a session</span>
+                  <svg class="pd-email-cursor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 2 L4 19 L9 14.5 L12.5 21 L15 19.7 L11.5 13 L18 13 Z" fill="#0c2340" stroke="#ffffff" stroke-width="1.6" />
+                  </svg>
+                </div>
+              </div>
             </div>
           `
         },
         {
-          duration: 5600,
+          duration: 5000,
           html: `
             <div class="pd-ui-stage">
-              <span class="pd-scene-pill"><i></i> 02 · Participant clicks email link &amp; signs GDPR consent</span>
-              <div class="pd-window zoom-right">
+              <span class="pd-scene-pill"><i></i> 03 · Online GDPR consent form</span>
+              <div class="pd-window zoom-center">
                 <div class="pd-win-bar">
                   <span class="pd-win-dots"><i></i><i></i><i></i></span>
-                  <span>outlook.office.com · forms.office.com / research-consent</span>
+                  <span>apps.powerapps.com / research-operations / consent</span>
                 </div>
                 <div class="pd-pa-header">
                   <strong>UK Gov Dept</strong>
-                  <span>Participant Invitation &amp; Online GDPR Consent</span>
+                  <span>Research Operations · Participant Consent</span>
                 </div>
                 <div class="pd-pa-body">
-                  <div class="pd-diary-split">
-                    <div class="pd-diary-box">
-                      <h6>Invitation Email <span>Outlook</span></h6>
-                      <div class="pd-email-meta">
-                        <strong>To:</strong> Sarah Jenkins<br/>
-                        <strong>Subject:</strong> Join next week's usability study
-                      </div>
-                      <p class="pd-email-body">Hello Sarah, click below to review GDPR consent and pick a 30-minute session slot:</p>
-                      <span class="pd-email-cta">Open consent &amp; booking link</span>
+                  <div class="pd-pa-toprow">
+                    <div>
+                      <h5>GDPR Research Consent Form</h5>
+                      <small>Participant: Sarah Jenkins · Upcoming Usability Study</small>
                     </div>
-                    <div class="pd-diary-box">
-                      <h6>GDPR Consent Form <span>Sarah J.</span></h6>
-                      <div class="pd-consent-item c1">
-                        <span class="pd-check">✓</span>
-                        <span>I agree to take part and have my session notes recorded.</span>
-                      </div>
-                      <div class="pd-consent-item c2">
-                        <span class="pd-check">✓</span>
-                        <span>I understand how my data is stored and can withdraw anytime.</span>
-                      </div>
-                      <span class="pd-gds-btn is-pulse" style="margin-top:4px;">Submit consent</span>
-                    </div>
+                    <span class="pd-gds-btn is-pulse">Submit consent</span>
                   </div>
-                  <div class="pd-toast">${MS_ICONS.powerAutomate} Consent recorded · Self-service booking page opened</div>
+                  <div class="pd-consent-item c1" style="padding:8px 10px;font-size:10.5px;">
+                    <span class="pd-check">✓</span>
+                    <span>I agree to take part in this 30-minute session and have anonymised notes recorded.</span>
+                  </div>
+                  <div class="pd-consent-item c2" style="padding:8px 10px;font-size:10.5px;">
+                    <span class="pd-check">✓</span>
+                    <span>I understand how my data is stored under GDPR and that I can withdraw at any time.</span>
+                  </div>
+                  <div class="pd-toast">${MS_ICONS.powerAutomate} Consent recorded · Opening self-service booking page</div>
                 </div>
               </div>
             </div>
@@ -1647,7 +1676,7 @@ function renderCaseStudies() {
           duration: 5600,
           html: `
             <div class="pd-ui-stage">
-              <span class="pd-scene-pill"><i></i> 03 · Participant books session &amp; diaries sync</span>
+              <span class="pd-scene-pill"><i></i> 04 · Participant books slot &amp; diaries sync</span>
               <div class="pd-window zoom-right">
                 <div class="pd-win-bar">
                   <span class="pd-win-dots"><i></i><i></i><i></i></span>
@@ -1694,19 +1723,10 @@ function renderCaseStudies() {
           `
         },
         {
-          duration: 2500,
-          html: `
-            <div class="pd-title-card">
-              <span class="pd-title-kicker">User Researcher Dashboard</span>
-              <h4>Study dashboard updates<br/><strong>automatically in real time.</strong></h4>
-            </div>
-          `
-        },
-        {
           duration: 5400,
           html: `
             <div class="pd-ui-stage">
-              <span class="pd-scene-pill"><i></i> 04 · User Researcher live study dashboard</span>
+              <span class="pd-scene-pill"><i></i> 05 · User Researcher dashboard updates automatically</span>
               <div class="pd-window zoom-center">
                 <div class="pd-win-bar">
                   <span class="pd-win-dots"><i></i><i></i><i></i></span>
@@ -1719,7 +1739,7 @@ function renderCaseStudies() {
                 <div class="pd-pa-body">
                   <div class="pd-pa-toprow">
                     <div>
-                      <h5>Next Week's Usability Study</h5>
+                      <h5>Upcoming Usability Study</h5>
                       <small>8 of 8 participants booked &amp; consented · Ready to run</small>
                     </div>
                     <span class="pd-badge pd-badge-green">8 / 8 Confirmed</span>
