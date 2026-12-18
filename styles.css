@@ -3602,7 +3602,7 @@ button, a {
   74%      { opacity: 1; transform: translate3d(-1040px, 0px, 0) scale(1); }
   78%      { opacity: 1; transform: translate3d(-1664px, 0px, 0) scale(1); }
   89%      { opacity: 1; transform: translate3d(-1680px, 0px, 0) scale(1); }
-  93%, 100% { opacity: 1; transform: translate3d(32px, -34px, 0) scale(0.285); }
+  93%, 100% { opacity: 1; transform: translate3d(32px, -12px, 0) scale(0.285); }
 }
 
 /* Persistent 4-Step Header: starts centred with title & builds in 1-by-1, then glides smoothly to the top */
@@ -3641,7 +3641,8 @@ button, a {
 
 @keyframes stepperIntroToTop {
   0%, 8.5%   { transform: translateY(198px); background: transparent; border-bottom-color: transparent; }
-  12%, 100%  { transform: translateY(0px); background: rgba(5, 18, 40, 0.65); border-bottom-color: rgba(255, 255, 255, 0.08); }
+  12%, 89%   { transform: translateY(0px); background: rgba(5, 18, 40, 0.65); border-bottom-color: rgba(255, 255, 255, 0.08); }
+  93%, 100%  { transform: translateY(104px); background: transparent; border-bottom-color: transparent; }
 }
 
 /* Sequential 1-by-1 build-in of the 4 stages while centred at the start */
@@ -6680,13 +6681,15 @@ button:focus-visible,
 /* Respect prefers-reduced-motion: show clean static overview instead of hidden/moving track */
 @media (prefers-reduced-motion: reduce) {
   .voc-pano-stepper {
-    transform: translateY(0) !important;
+    transform: translateY(104px) !important;
+    background: transparent !important;
+    border-bottom-color: transparent !important;
     animation: none !important;
   }
 
   .voc-pano-track {
     opacity: 1 !important;
-    transform: translate3d(32px, -34px, 0) scale(0.285) !important;
+    transform: translate3d(32px, -12px, 0) scale(0.285) !important;
     animation: none !important;
   }
 
