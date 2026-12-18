@@ -1073,7 +1073,7 @@ function renderCaseStudies() {
       <div class="voc-pano-viewport" data-stop="0">
         <p class="sr-only">
           Animated end-to-end feedback loop for the Voice of the Customer Power Platform app in four stages:
-          Stage 1 Share Feedback: A service user reports that published figures do not match local records, multi-period CSV exports are missing, and manual row cross-checking takes hours.
+          Stage 1 Capture User Feedback: A service user reports that published figures do not match local records, multi-period CSV exports are missing, and manual row cross-checking takes hours.
           Stage 2 Process Signals: The Voice of the Customer Power Platform app and Power Automate split feedback into tagged atomic signals across Data accuracy, Reporting, and Efficiency, logging 32 signals from 5 sources over the month.
           Stage 3 Monthly Themes: Signals roll up into the monthly Themes to review Power App filtered by month, ranked by signal volume and source.
           Stage 4 Owned Decisions: Product teams open a theme, review underlying signals, type an agreed action, select Product Lead as owner, and save the decision to sync via Power Automate to the PMO tracker and Microsoft Teams.
@@ -1081,7 +1081,7 @@ function renderCaseStudies() {
         <div class="voc-pano-stepper" id="vocPanoStepper" role="tablist" aria-label="Voice of the Customer stages">
           <div class="voc-pano-main-title">Voice of the Customer: End-to-End Feedback Loop</div>
           <div class="voc-pano-step-row">
-            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.12"><span>01</span><strong>Share Feedback</strong></button>
+            <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.12"><span>01</span><strong>Capture User Feedback</strong></button>
             <svg class="voc-ov-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h23m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <button type="button" class="voc-ov-step is-overview" data-seek-pct="0.29"><span>02</span><strong>Process Signals</strong></button>
             <svg class="voc-ov-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h23m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
